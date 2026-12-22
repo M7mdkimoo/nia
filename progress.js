@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const key = 'lemma.progress.v2', legacyKey = 'nia.state.v1';
-  const blank = () => ({schema:2, lang:'en', start:null, assigned:{}, daily:{}, understood:[], saved:[], reviews:{}, rests:[], best:0});
+  const blank = () => ({schema:2, lang:'en', theme:'auto', voice:null, start:null, assigned:{}, daily:{}, understood:[], saved:[], reviews:{}, rests:[], best:0});
   function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; } }
   const validId = (id, aliases) => Object.hasOwn(aliases, id) ? aliases[id] : null;
   function load(aliases) {

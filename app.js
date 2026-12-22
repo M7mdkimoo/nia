@@ -17,6 +17,7 @@
   };
   let cards=[], byId=new Map(), state, route='today', previous='today', current=null, result=null, selected=null, audioToken=0, reading=false, pendingPi=false;
   let statusTimer, storageOkay=true, audioFailed=false;
+  const themeMedia=window.matchMedia('(prefers-color-scheme: dark)');
   const esc=value=>String(value??'').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const t=(key,vars={})=>esc((locale[uiLanguage()]?.[key] || locale.en[key] || key).replace(/\{(\w+)\}/g,(_,k)=>vars[k]??''));
   const n=value=>new Intl.NumberFormat(state?.lang || 'en').format(value);
@@ -92,11 +93,26 @@
     return next?{q:byId.get(next),mode}:null;
   }
   function stopAudio(refresh=true){audioToken++;reading=false;if('speechSynthesis'in window)speechSynthesis.cancel();if(refresh)syncListen();}
+  // Male voices worth having, best first: Apple, then Google, then Windows.
+  const MALE_VOICES=['daniel','arthur','alex','aaron','fred','gordon','oliver','rishi','google uk english male','google us english','microsoft guy','microsoft david'];
+  function allVoices(){if(!('speechSynthesis'in window))return [];try{return Array.from(speechSynthesis.getVoices()||[])}catch(_){return []}}
+  const voiceId=v=>v?String(v.voiceURI||v.name||''):'';
   function pickVoice(){
-    if(!('speechSynthesis' in window))return null;
-    let voices=[];try{voices=speechSynthesis.getVoices()||[]}catch(_){return null}
-    const english=voices.filter(v=>/^en([-_]|$)/i.test(v.lang||''));
-    return english.find(v=>v.localService)||english[0]||null;
+    const voices=allVoices();if(!voices.length)return null;
+    if(state?.voice){const want=state.voice;const hit=voices.find(v=>voiceId(v)===want)||voices.find(v=>v.name===want);if(hit)return hit;}
+    const nameOf=v=>String(v.name||'').trim().toLowerCase();
+    for(const want of MALE_VOICES){
+      const hit=voices.find(v=>nameOf(v)===want)||voices.find(v=>nameOf(v).startsWith(want));
+      if(hit)return hit;
+    }
+    const english=voices.filter(v=>/^en([-_]|$)/i.test(String(v.lang||'').replace('_','-')));
+    return english.find(v=>v.localService&&/^en-GB/i.test(v.lang))||english.find(v=>v.localService)||english[0]||null;
+  }
+  const themeMode=()=>['light','dark'].includes(state?.theme)?state.theme:'auto';
+  function applyTheme(){
+    const mode=themeMode(),dark=mode==='dark'||(mode==='auto'&&themeMedia.matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#12140f':'#f2ebda';
   }
   function syncListen(){
     const b=app.querySelector('[data-act="listen"]');if(!b)return;
@@ -130,7 +146,8 @@
         return;
       }
       const [section,text]=segments[i++], utterance=new SpeechSynthesisUtterance(text);
-      utterance.rate=0.93;
+      utterance.rate=0.92;
+      utterance.pitch=0.9;
       const voice=pickVoice();
       if(voice){utterance.voice=voice;utterance.lang=voice.lang;}else{utterance.lang='en-US';}
       const sectionEl=app.querySelector(`[data-audio="${section}"]`);
@@ -175,8 +192,9 @@
   }
   function renderReview(){const items=due(), upcoming=nextScheduled();return `${title('review')}<p class="sub">${t('reviewHelp')}</p>${items.length?items.map(([id,r])=>entry(id,'openReview',esc(dateLabel(r.due,{month:'short',day:'numeric'})))).join(''):`<p class="note">${t('noReview')}${upcoming?`<br><strong>${t('nextReview',{date:dateShort(upcoming)})}</strong>`:''}</p>`}`;}
   function weekly(){const k=today(),span=Math.min(7,Math.max(1,diff(k,state.start)+1));return Array.from({length:span},(_,i)=>{const date=shift(k,-span+i+1);return {date,q:cardFor(date)};});}
-  function renderProfile(){const identity=model.identity();return `${title('profile')}<p class="sub">${t('device')}</p><div class="stats"><div class="tile"><span>${t('streak')}</span><strong>${n(streak())}</strong></div><div class="tile"><span>${t('best')}</span><strong>${n(state.best)}</strong></div><div class="tile"><span>${t('understood')}</span><strong>${n(state.understood.length)} <small>/ ${n(cards.length)}</small></strong></div><div class="tile"><span>${t('review')}</span><strong>${n(due().length)}</strong></div></div>
-    ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('language','languages')}${btn('about','go','data-route="about"')}</div>
+  const appearance=()=>`<section class="setting"><span class="label">${t('appearance')}</span><div class="seg" role="group" aria-label="${t('appearance')}">${['auto','light','dark'].map(v=>`<button data-act="setTheme" data-theme="${v}" aria-pressed="${themeMode()===v}">${t(v)}</button>`).join('')}</div></section>`;
+  function renderProfile(){const identity=model.identity();return `${title('profile')}${appearance()}<p class="sub">${t('device')}</p><div class="stats"><div class="tile"><span>${t('streak')}</span><strong>${n(streak())}</strong></div><div class="tile"><span>${t('best')}</span><strong>${n(state.best)}</strong></div><div class="tile"><span>${t('understood')}</span><strong>${n(state.understood.length)} <small>/ ${n(cards.length)}</small></strong></div><div class="tile"><span>${t('review')}</span><strong>${n(due().length)}</strong></div></div>
+    ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('language','languages')}${allVoices().length?btn('voice','voices'):''}${btn('about','go','data-route="about"')}</div>
     ${model.insidePi()?`<section class="pi"><p>${t(identity.provider==='pi-preview'?'piConnected':'piHelp',{name:identity.name||''})}</p>${btn(identity.provider==='pi-preview'?'piDisconnect':'piConnect',identity.provider==='pi-preview'?'disconnect':'connect',pendingPi?'disabled':'')}</section>`:''}`;}
   function render(){const focus=arguments[0];if(!state)return;document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
     let page='';switch(route){
@@ -186,6 +204,7 @@
       case 'saved':page=`${title('saved')}<p class="sub">${t('device')}</p>${listIds('saved').length?listIds('saved').map(id=>entry(id,'openSaved')).join(''):`<p class="note">${t('nothingSaved')}</p>`}`;break;
       case 'week':page=`${title('week')}<p class="sub">${t('weekHelp')}</p><div class="actions">${btn('print','print')}</div><ol class="weekly">${weekly().map(({q,date})=>`<li><small>${esc(dateLabel(date,{month:'short',day:'numeric'}))}</small><h2 lang="en" dir="ltr">${esc(q.headline)}</h2><p lang="en" dir="ltr">${esc(q.body)}</p><cite>${esc(cite(q.citation))}</cite></li>`).join('')}</ol>`;break;
       case 'about':page=`${title('about')}<p class="sub">${t('tagline')}</p><p>${t('aboutText')}</p><p>${t('device')}</p>${btn('share','share')}`;break;
+      case 'voices':page=`${title('voice')}<p class="sub">${t('voiceHelp')}</p><div class="voice-list">${[`<button class="entry" data-act="setVoice" data-voice="" aria-pressed="${!state.voice}"><span>${t('voiceAuto')}</span><span class="entry-arrow" aria-hidden="true">›</span></button>`,...allVoices().map(v=>`<button class="entry" data-act="setVoice" data-voice="${esc(voiceId(v))}" aria-pressed="${state.voice===voiceId(v)}"><span lang="en" dir="ltr">${esc(v.name)}</span><small>${esc(v.lang)}</small><span class="entry-arrow" aria-hidden="true">›</span></button>`)].join('')}</div>${btn('back','back')}`;break;
       case 'languages':page=`${title('language')}<p class="sub">${t('fallback')}</p><div class="lang-grid">${Object.entries(locale).map(([code,L])=>`<button data-act="setLang" data-lang="${esc(code)}" lang="${esc(code)}" ${code===state.lang?'aria-pressed="true"':'aria-pressed="false"'}>${esc(L.name)}<em>${esc(code)}</em></button>`).join('')}</div>${btn('back','back')}`;break;
     }
     app.innerHTML=header()+`<main class="screen" id="main">${page}</main>`+nav();syncListen();
@@ -212,6 +231,9 @@
       case 'save':{const id=current.q.id,i=state.saved.indexOf(id);if(i<0)state.saved.unshift(id);else state.saved.splice(i,1);save();b.setAttribute('aria-pressed',String(i<0));b.querySelector('span').innerHTML=t(i<0?'savedOn':'save');status(storageOkay?(i<0?'savedOn':'removed'):'storage');break;}
       case 'listen':if(reading){stopAudio();app.querySelector('.reading')?.classList.remove('reading');}else{audioFailed=false;reading=true;syncListen();speakCard(++audioToken);}break;
       case 'languages':if(route!=='languages'){previous=route;stopAudio(false);route='languages';render('page-title');window.scrollTo(0,0);}break;
+      case 'setTheme':state.theme=b.dataset.theme;save();applyTheme();app.querySelectorAll('[data-act="setTheme"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.theme===state.theme)));break;
+      case 'voices':if(route!=='voices'){previous=route;stopAudio(false);route='voices';render('page-title');window.scrollTo(0,0);}break;
+      case 'setVoice':state.voice=b.dataset.voice||null;save();render();break;
       case 'setLang':if(locale[b.dataset.lang]){state.lang=b.dataset.lang;save();route=previous;render();window.scrollTo(0,0);}break;
       case 'back':route=previous;render();break;
       case 'print':window.print();break;
@@ -220,6 +242,8 @@
       case 'disconnect':model.disconnect();render();break;
     }
   });
+  themeMedia.addEventListener('change',()=>{if(themeMode()==='auto')applyTheme();});
+  if('speechSynthesis'in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{if(route==='voices'||route==='profile')render();});
   let activeDay=today();
   function checkDay(){const k=today();if(state&&k!==activeDay){activeDay=k;restDay();if(route==='today')move('today');else if(route!=='card')render();}}
   window.addEventListener('focus',checkDay);
@@ -228,7 +252,7 @@
     if(data.schema!==1||!data.cards?.length)throw Error('Cannot load cards');
     cards=data.cards;byId=new Map(cards.map(card=>[card.id,card]));
     const aliases=Object.fromEntries(cards.flatMap(c=>[c.id,...(c.legacy_ids||[])].map(id=>[id,c.id])));
-    state=model.load(aliases);if(!Object.hasOwn(locale,state.lang))state.lang='en';
+    state=model.load(aliases);if(!Object.hasOwn(locale,state.lang))state.lang='en';applyTheme();
     if(!state.start)state.start=today();restDay();move('today');
     if('serviceWorker'in navigator){
       const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
