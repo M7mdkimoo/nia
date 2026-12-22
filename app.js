@@ -18,7 +18,7 @@
   let cards=[], byId=new Map(), state, route='today', previous='today', current=null, result=null, selected=null, audioToken=0, reading=false, pendingPi=false;
   let statusTimer, storageOkay=true;
   const esc=value=>String(value??'').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-  const t=(key,vars={})=>esc((locale[state?.lang]?.[key] || locale.en[key] || key).replace(/\{(\w+)\}/g,(_,k)=>vars[k]??''));
+  const t=(key,vars={})=>esc((locale[uiLanguage()]?.[key] || locale.en[key] || key).replace(/\{(\w+)\}/g,(_,k)=>vars[k]??''));
   const n=value=>new Intl.NumberFormat(state?.lang || 'en').format(value);
   const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const today=()=>dateKey(new Date());
@@ -26,7 +26,9 @@
   const shift=(k,n)=>{const d=asDate(k);d.setDate(d.getDate()+n);return dateKey(d);};
   const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
   const week=k=>shift(k,-((asDate(k).getDay()+6)%7));
-  const dateLabel=(k,options)=>new Intl.DateTimeFormat(state.lang,options).format(asDate(k));
+  const uiLanguage=()=>{const lang=state?.lang||model.preferredLanguage();return Object.hasOwn(locale,lang)?lang:'en';};
+  const dateLabel=(k,options)=>new Intl.DateTimeFormat(uiLanguage(),options).format(asDate(k));
+  const dateShort=k=>dateLabel(k,{weekday:'long',month:'short',day:'numeric'});
   const save=()=>storageOkay=model.persist(state);
   const status=(key)=>{const box=document.querySelector('#toast');if(!box)return;clearTimeout(statusTimer);box.innerHTML=t(key);box.classList.add('show');statusTimer=setTimeout(()=>box.classList.remove('show'),3600);};
   const svg=key=>icon[key]||'';
@@ -41,11 +43,12 @@
   }
   function streak(k=today()) {
     let at=state.daily[k]||state.rests.includes(k)?k:shift(k,-1), count=0;
-    while (count<36525 && (state.daily[at]||state.rests.includes(at))) { count++;at=shift(at,-1); }
+    for(let i=0;i<36525 && (state.daily[at]||state.rests.includes(at));i++,at=shift(at,-1)){if(state.daily[at])count++;}
     return count;
   }
   function restDay(k=today()) {
     const y=shift(k,-1), before=shift(k,-2);
+    if(state.daily[k] || !state.daily[before] || k<=state.start)return;
     if (!state.daily[y] && !state.rests.includes(y) && (state.daily[before]||state.rests.includes(before)) && !state.rests.some(r=>week(r)===week(y))) { state.rests.push(y); save(); }
   }
   function updateReview(id, right, mode, k) {
@@ -60,9 +63,10 @@
   function reveal(right=null) {
     if (result || !current) return;
     const q=current.q, mode=current.mode, k=today();
+    if(mode==='today' && current.day!==k){checkDay();return;}
     result={right, prior:state.reviews[q.id] ? {...state.reviews[q.id]} : null, canRate:true};
     if (mode==='today' && current.day===k && !state.daily[k]) {
-      restDay(k);state.daily[k]={id:q.id,correct:right===true,display:right};updateReview(q.id,right===true,mode,k);
+      restDay(k);state.daily[k]={id:q.id,correct:right===true,display:right,pendingRecall:right===null&&!q.question.options};updateReview(q.id,right===true,mode,k);
       state.best=Math.max(state.best,streak(k));
     } else if (mode==='review' && due().some(([id])=>id===q.id)) updateReview(q.id,right===true,mode,k);
     if (right===true && ['today','review'].includes(mode) && !state.understood.includes(q.id)) state.understood.push(q.id);
@@ -73,7 +77,9 @@
     if(!q)return;
     if(!keepAudio)stopAudio(false);
     current={q,mode,day}; selected=null;result=null;
-    if(mode==='today' && state.daily[day]?.id===q.id)result={right:state.daily[day].display??(state.daily[day].correct?true:null)};
+    if(mode==='today' && state.daily[day]?.id===q.id){
+      const entry=state.daily[day];result={right:entry.display??(entry.correct?true:null),canRate:entry.pendingRecall===true};
+    }
     route=mode==='today'?'today':'card'; render();
     if(!keepAudio)window.scrollTo(0,0);
   }
@@ -113,29 +119,33 @@
       }
       const [section,text]=segments[i++], utterance=new SpeechSynthesisUtterance(text);
       utterance.lang='en';utterance.rate=0.93;
-      const voice=englishVoice();if(!voice){stopAudio();status('audioError');return;}
+      const voice=englishVoice();if(!voice){stopAudio();return;}
       utterance.voice=voice;utterance.lang=voice.lang;
       const sectionEl=app.querySelector(`[data-audio="${section}"]`);
       utterance.onstart=()=>{if(token===audioToken){app.querySelector('.reading')?.classList.remove('reading');sectionEl?.classList.add('reading');}};
       utterance.onend=()=>{sectionEl?.classList.remove('reading');speak();};
-      utterance.onerror=()=>{if(token!==audioToken)return;sectionEl?.classList.remove('reading');stopAudio();status('audioError');};
+      utterance.onerror=()=>{if(token!==audioToken)return;sectionEl?.classList.remove('reading');stopAudio();status('audioPlayback');};
       synth.speak(utterance);
     };speak();
   }
   const btn=(key,act,extra='',className='btn ghost')=>`<button class="${className}" data-act="${act}" ${extra}>${t(key)}</button>`;
   const label=(key)=>`<span class="label">${t(key)}</span>`;
   const title=key=>`<h1 id="page-title" tabindex="-1">${t(key)}</h1>`;
-  const cite=c=>[c.author,c.work,c.translator?(locale[state.lang]?.translator||locale.en.translator)+' '+c.translator+(c.year?` (${c.year})`:''):c.year,c.locator].filter(Boolean).join(' · ');
+  const cite=c=>[c.author,c.work,c.translator?(locale[uiLanguage()]?.translator||locale.en.translator)+' '+c.translator+(c.year?` (${c.year})`:''):c.year,c.locator].filter(Boolean).join(' · ');
   const entry=(id,action,sub)=>{const q=byId.get(id);return `<button class="entry" data-act="${action}" data-id="${esc(id)}"><span lang="en" dir="ltr">${esc(q.headline)}</span>${sub?`<small>${sub}</small>`:''}<span class="entry-arrow" aria-hidden="true">›</span></button>`;};
   function header(){return `<header class="topbar"><button class="brand" data-act="go" data-route="today">${svg('mark')}<span class="brand-name">Lemma</span></button><button class="pill" data-act="languages" aria-label="${t('language')}">${svg('language')}<span>${esc(state.lang.toUpperCase())}</span></button></header>`;}
   function nav(){return `<nav class="nav" aria-label="${t('navigation')}"><div class="nav-inner">${routes.map(r=>`<button data-act="go" data-route="${r}" ${route===r||(route==='card'&&current.mode===r)?'aria-current="page"':''}>${svg(r)}<span>${t(r)}${r==='review'&&due().length?` (${n(due().length)})`:''}</span></button>`).join('')}</div></nav>`;}
-  function footer(){const count=streak(),key=count===1&&state.lang==='en'?'streakOne':'streakCount';return `<div class="card-foot"><span>${t(key,{n:n(count)})}</span><button data-act="go" data-route="review">${t('dueCount',{n:n(due().length)})}</button></div>`;}
+  function footer(){const count=streak(),key=count===1?'streakOne':'streakCount';return `<div class="card-foot"><span>${t(key,{n:n(count)})}</span><button data-act="go" data-route="review">${t('dueCount',{n:n(due().length)})}</button></div>`;}
+  const nextScheduled=()=>Object.entries(state.reviews).filter(([id,r])=>byId.has(id)&&r.due>today()).map(([,r])=>r.due).sort()[0];
+  const finishedAll=()=>cards.every(q=>state.understood.includes(q.id));
+  function finishNote(){return `<aside class="finish-note"><strong>${t('doneToday')}</strong><p>${t('tomorrow',{date:dateShort(shift(today(),1))})}</p></aside>`;}
   function quoteBox(q){return `<figure class="quote-block" data-audio="words"><figcaption>${label(q.quote?'words':'source')}</figcaption>${q.quote?`<blockquote lang="en" dir="ltr">${esc(q.quote)}</blockquote>`:`<p class="paraphrase">${t('paraphrase')}</p>`}<cite class="src">${esc(cite(q.citation))}</cite></figure>`;}
   function renderCard() {
     const {q,mode,day}=current,text=q.question,saved=state.saved.includes(q.id),next=nextTarget();
     const tag=mode==='today'?t('today'):t(mode);
     return `<div class="eyebrow"><span>${tag}</span><span class="dot"></span><span>${mode==='today'?esc(dateLabel(day,{month:'short',day:'numeric'})):t('cardNumber',{n:n(cards.indexOf(q)+1)})}</span></div>
       ${state.lang!=='en'?`<p class="fallback">${t('fallback')}</p>`:''}
+      ${mode==='today'&&finishedAll()?`<p class="note completed-bank">${t('allDone')}</p>`:''}
       <article class="daily-card" data-card="${esc(q.id)}">
       <h1 id="page-title" tabindex="-1" data-audio="headline" lang="en" dir="ltr">${esc(q.headline)}</h1>
       <p class="premise" data-audio="idea" lang="en" dir="ltr">${esc(q.body)}</p>
@@ -149,9 +159,9 @@
         `<div class="actions">${text.options?btn('check','check',selected===null?'disabled':'','btn'):''}${btn('reveal','reveal','',text.options?'btn ghost':'btn')}</div>`}
       ${result&&!text.options&&result.right===null&&result.canRate&&['today','review'].includes(mode)?`<div class="actions assess">${btn('knew','knew')}${btn('again','again')}</div>`:''}
       </section></article>
-      ${next?`<div class="actions next">${btn('next','next')}</div>`:''}${footer()}`;
+      ${mode==='today'&&result?finishNote():''}${next?`<div class="actions next">${btn('next','next')}</div>`:''}${footer()}`;
   }
-  function renderReview(){const items=due();return `${title('review')}<p class="sub">${t('reviewHelp')}</p>${items.length?items.map(([id,r])=>entry(id,'openReview',esc(dateLabel(r.due,{month:'short',day:'numeric'})))).join(''):`<p class="note">${t('noReview')}</p>`}`;}
+  function renderReview(){const items=due(), upcoming=nextScheduled();return `${title('review')}<p class="sub">${t('reviewHelp')}</p>${items.length?items.map(([id,r])=>entry(id,'openReview',esc(dateLabel(r.due,{month:'short',day:'numeric'})))).join(''):`<p class="note">${t('noReview')}${upcoming?`<br><strong>${t('nextReview',{date:dateShort(upcoming)})}</strong>`:''}</p>`}`;}
   function weekly(){const k=today(),span=Math.min(7,Math.max(1,diff(k,state.start)+1));return Array.from({length:span},(_,i)=>{const date=shift(k,-span+i+1);return {date,q:cardFor(date)};});}
   function renderProfile(){const identity=model.identity();return `${title('profile')}<p class="sub">${t('device')}</p><div class="stats"><div class="tile"><span>${t('streak')}</span><strong>${n(streak())}</strong></div><div class="tile"><span>${t('best')}</span><strong>${n(state.best)}</strong></div><div class="tile"><span>${t('understood')}</span><strong>${n(state.understood.length)} <small>/ ${n(cards.length)}</small></strong></div><div class="tile"><span>${t('review')}</span><strong>${n(due().length)}</strong></div></div>
     ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('language','languages')}${btn('about','go','data-route="about"')}</div>
@@ -180,12 +190,13 @@
       case 'check':if(selected!==null)reveal(selected===current.q.question.correct);break;
       case 'reveal':reveal();break;
       case 'knew':{
+        if(current.mode==='today'&&current.day!==today()){checkDay();break;}
         const {q,mode,day}=current;result.right=true;
-        if(mode==='today'&&state.daily[day]){state.daily[day].correct=true;state.daily[day].display=true;}
+        if(mode==='today'&&state.daily[day]){state.daily[day].correct=true;state.daily[day].display=true;state.daily[day].pendingRecall=false;}
         if(mode==='today' && state.reviews[q.id]?.anchor===today() && state.reviews[q.id]?.stage===0)delete state.reviews[q.id];
         if(mode==='review'&&result.prior){state.reviews[q.id]=result.prior;updateReview(q.id,true,mode,today());}
         if(!state.understood.includes(q.id))state.understood.push(q.id);save();render('answer');break;}
-      case 'again':result.right=false;render('answer');break;
+      case 'again':result.right=false;if(current.mode==='today'&&state.daily[current.day]){state.daily[current.day].display=false;state.daily[current.day].pendingRecall=false;save();}render('answer');break;
       case 'save':{const id=current.q.id,i=state.saved.indexOf(id);if(i<0)state.saved.unshift(id);else state.saved.splice(i,1);save();b.setAttribute('aria-pressed',String(i<0));b.querySelector('span').innerHTML=t(i<0?'savedOn':'save');status(storageOkay?(i<0?'savedOn':'removed'):'storage');break;}
       case 'listen':if(reading){stopAudio();app.querySelector('.reading')?.classList.remove('reading');}else if(!englishVoice()){status('audioError');}else{reading=true;syncListen();speakCard(++audioToken);}break;
       case 'languages':if(route!=='languages'){previous=route;stopAudio(false);route='languages';render('page-title');window.scrollTo(0,0);}break;
@@ -198,7 +209,8 @@
     }
   });
   let activeDay=today();
-  function checkDay(){const k=today();if(state&&k!==activeDay){activeDay=k;restDay();if(route==='today')move('today');}}
+  function checkDay(){const k=today();if(state&&k!==activeDay){activeDay=k;restDay();if(route==='today')move('today');else if(route!=='card')render();}}
+  window.addEventListener('focus',checkDay);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});setInterval(checkDay,30_000);
   fetch('./cards.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Cannot load cards');return r.json();}).then(data=>{
     if(data.schema!==1||!data.cards?.length)throw Error('Cannot load cards');
@@ -207,5 +219,5 @@
     state=model.load(aliases);if(!Object.hasOwn(locale,state.lang))state.lang='en';
     if(!state.start)state.start=today();restDay();move('today');
     if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  }).catch(()=>{app.innerHTML='<main class="screen"><h1>Lemma</h1><p>The cards could not load. Reopen Lemma to try again.</p></main>';});
+  }).catch(()=>{const lang=uiLanguage();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';app.innerHTML=`<main class="screen"><h1>Lemma</h1><p>${t('loadError')}</p><button id="reload" class="btn">${t('reload')}</button></main>`;app.querySelector('#reload').addEventListener('click',()=>location.reload());});
 })();

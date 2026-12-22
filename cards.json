@@ -10,7 +10,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Some things are in our control and others not. Things in our control are opinion, pursuit, desire, aversion, and, in a word, whatever are our own actions.",
+      "quote": "OF things, some are in our power and others not. In our power are opinion, pursuit, desire, aversion, and, in one word, whatever are our own actions.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -18,7 +18,7 @@
         "year": "1758",
         "locator": "§1"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "Epictetus opens with one test. Which of these four is inside your own power?",
         "answer": "Your opinion, your aim and your desire",
@@ -35,7 +35,7 @@
         "q01"
       ],
       "alternate": {
-        "quote": "There are things which are within our power, and there are things which are beyond our power. Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own.",
+        "quote": "THERE are things which are within our power, and there are things which are beyond our power. Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own.",
         "citation": {
           "author": "Epictetus",
           "work": "Enchiridion",
@@ -43,15 +43,15 @@
           "year": "1865",
           "locator": "§1"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -71,7 +71,7 @@
         "year": "1758",
         "locator": "§5"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "According to Epictetus, what actually disturbs a person?",
         "answer": "The views they take of those events",
@@ -96,15 +96,15 @@
           "year": "1865",
           "locator": "§5"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -116,7 +116,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Don't demand that things happen as you wish, but wish that they happen as they do happen, and you will go on well.",
+      "quote": "Require not things to happen as you wish, but wish them to happen as they do happen, and you will go on well.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -124,7 +124,7 @@
         "year": "1758",
         "locator": "§8"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "Epictetus says: do not demand that events happen as you wish. What does he ask instead?",
         "answer": "Wish that events happen as they do happen",
@@ -149,15 +149,15 @@
           "year": "1865",
           "locator": "§8"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -169,7 +169,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Never say of anything, \"I have lost it\"; but, \"I have returned it.\"",
+      "quote": "Never say of anything, “I have lost it”; but, “I have restored it.”",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -177,7 +177,7 @@
         "year": "1758",
         "locator": "§11"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "How does Epictetus want you to speak about something you have lost?",
         "answer": "\"I have restored it.\"",
@@ -194,7 +194,7 @@
         "q04"
       ],
       "alternate": {
-        "quote": "Never say of anything, “I have lost it,” but, “I have restored it.”",
+        "quote": "Never say of anything, “I have lost it”; but, “I have restored it.”",
         "citation": {
           "author": "Epictetus",
           "work": "Enchiridion",
@@ -202,15 +202,15 @@
           "year": "1865",
           "locator": "§11"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -222,7 +222,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Remember that you must behave in life as at a dinner party. Is anything brought around to you? Put out your hand and take your share with moderation. Does it pass by you? Don't stop it.",
+      "quote": "Is anything brought round to you? Put out your hand and take your share with moderation.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -230,14 +230,14 @@
         "year": "1758",
         "locator": "§15"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "What should you do when the dish passes you by?",
         "answer": "Let it pass rather than trying to stop it."
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -249,7 +249,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "For this is your business, to act well the character assigned you; to choose it is another's.",
+      "quote": "For this is your business, to act well the character assigned you; to choose it is another’s.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -257,7 +257,7 @@
         "year": "1758",
         "locator": "§17"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "Epictetus compares you to an actor in a drama. What is your job?",
         "answer": "To act the part you were given, well",
@@ -274,7 +274,7 @@
         "q05"
       ],
       "alternate": {
-        "quote": "For this is your business—to act well the given part, but to choose it belongs to another.",
+        "quote": "For this is your business, to act well the given part; but to choose it, belongs to another.",
         "citation": {
           "author": "Epictetus",
           "work": "Enchiridion",
@@ -282,15 +282,15 @@
           "year": "1865",
           "locator": "§17"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -302,7 +302,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Be assured, then, that when your own cup likewise is broken, you ought to be affected just as when another's cup was broken.",
+      "quote": "Be assured, then, that when your own cup likewise is broken, you ought to be affected just as when another’s cup was broken.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -310,14 +310,14 @@
         "year": "1758",
         "locator": "§26"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "How does Epictetus suggest reacting when your own cup breaks?",
         "answer": "With the same perspective you use when someone else's cup breaks."
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -329,7 +329,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "Everything has two handles, the one by which it may be carried, the other by which it cannot.",
+      "quote": "Everything hath two handles, the one by which it may be borne, the other by which it cannot.",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -337,7 +337,7 @@
         "year": "1758",
         "locator": "§43"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "Your brother treats you unjustly. Epictetus says every situation has two handles. Which one can you carry it by?",
         "answer": "The handle of the fact that he is your brother",
@@ -354,7 +354,7 @@
         "q08"
       ],
       "alternate": {
-        "quote": "Everything has two handles: one by which it may be borne, another by which it cannot.",
+        "quote": "Everything has two handles: one by which it may be borne; another by which it cannot.",
         "citation": {
           "author": "Epictetus",
           "work": "Enchiridion",
@@ -362,15 +362,15 @@
           "year": "1865",
           "locator": "§43"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -390,14 +390,14 @@
         "year": "1758",
         "locator": "§33"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "What sort of speech does Epictetus advise in company?",
         "answer": "Speak briefly when necessary rather than filling the silence."
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -409,7 +409,7 @@
       "series": "Epictetus: 10 rules from the Enchiridion",
       "type": "book",
       "rights": "public-domain",
-      "quote": "The marks of a proficient are, that he censures no one, praises no one, blames no one, accuses no one, says nothing concerning himself as being anybody, or knowing anything:",
+      "quote": "that he censures no one, praises no one, blames no one, accuses no one, says nothing concerning himself as being anybody, or knowing anything:",
       "citation": {
         "author": "Epictetus",
         "work": "The Enchiridion",
@@ -417,7 +417,7 @@
         "year": "1758",
         "locator": "§48"
       },
-      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "source_url": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf",
       "question": {
         "prompt": "What marks the person Epictetus calls vulgar?",
         "answer": "They look for help or harm only from externals",
@@ -434,7 +434,7 @@
         "q09"
       ],
       "alternate": {
-        "quote": "The condition and characteristic of a vulgar person is that he never looks for either help or harm from himself, but only from externals.",
+        "quote": "The condition and characteristic of a vulgar person is, that he never looks for either help or harm from himself, but only from externals.",
         "citation": {
           "author": "Epictetus",
           "work": "Enchiridion",
@@ -442,15 +442,15 @@
           "year": "1865",
           "locator": "§48"
         },
-        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
         "verified": {
-          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-          "date": "2026-12-22"
+          "date": "2026-12-22",
+          "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
         }
       },
       "verified": {
-        "against": "https://classics.mit.edu/Epictetus/epicench.html",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://livingstoicism.com/files/carter-enchiridion-1758.pdf"
       }
     },
     {
@@ -657,7 +657,7 @@
         "year": "1963",
         "locator": "Journal of Abnormal and Social Psychology 67(4), 371–378"
       },
-      "source_url": "https://doi.org/10.1037/h0040525",
+      "source_url": "https://www.psy.miami.edu/_assets/pdf/rpo-articles/milgram-1963.pdf",
       "question": {
         "prompt": "In Milgram's original published laboratory condition, how many of the 40 men continued to the highest indicated level?",
         "answer": "26 of 40, or 65%. The shocks were simulated."
@@ -676,9 +676,9 @@
         "author": "Stanley Milgram",
         "work": "Obedience to Authority: An Experimental View",
         "year": "1974",
-        "locator": "Harper & Row, chapter 11: The Process of Obedience"
+        "locator": "Harper & Row, chapter 10: Why Obedience? An Analysis, “The Agentic Shift”"
       },
-      "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+      "source_url": "https://archive.org/stream/ObedienceToAuthority_368/milgram_djvu.txt",
       "question": {
         "prompt": "What did Milgram mean by the agentic state?",
         "answer": "Seeing yourself as carrying out an authority's wishes rather than making your own decision."
@@ -687,7 +687,7 @@
     {
       "id": "SPE-01",
       "headline": "A famous story questioned",
-      "body": "The Stanford prison study is the story everyone tells about power corrupting, but the archives show the guards were pushed to act tough and Zimbardo ended it on day 6.",
+      "body": "The Stanford prison simulation ended after six days. Archival research found the guards had received specific instructions, so their behavior cannot be attributed to the roles alone.",
       "why": "When a famous experiment is used to explain something, check what the researchers actually asked people to do.",
       "topic": "psychology",
       "series": "Obedience and the herd",
@@ -699,11 +699,12 @@
         "year": "1973; 2019",
         "locator": "International Journal of Criminology and Penology 1, 69–97; American Psychologist 74(7), 823–839"
       },
-      "source_url": "https://doi.org/10.1037/amp0000401",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/31380664/",
       "question": {
         "prompt": "Why is the Stanford prison study weak evidence that power alone causes cruelty?",
         "answer": "Some guards were pushed to act tough; their behavior was not an unprompted result of their roles."
-      }
+      },
+      "also_source_url": "https://stacks.stanford.edu/file/wn057tw2975/SC0750_s5_b10_f05.pdf"
     },
     {
       "id": "SPE-02",
@@ -720,16 +721,17 @@
         "year": "1973; 2019",
         "locator": "International Journal of Criminology and Penology 1, 69–97; American Psychologist 74(7), 823–839"
       },
-      "source_url": "https://doi.org/10.1037/amp0000401",
+      "source_url": "https://stacks.stanford.edu/file/wn057tw2975/SC0750_s5_b10_f05.pdf",
       "question": {
         "prompt": "What role did Zimbardo take in the simulation?",
         "answer": "Prison superintendent, while also leading the study."
-      }
+      },
+      "also_source_url": "https://pubmed.ncbi.nlm.nih.gov/31380664/"
     },
     {
       "id": "ASCH-01",
       "headline": "An obviously wrong line",
-      "body": "Alone, people got Asch's line test wrong less than 1% of the time; with a room of actors all saying the wrong answer, about a third of the answers went with the room.",
+      "body": "In Asch’s 1956 study, control participants made errors on fewer than 1% of trials. With a unanimous wrong majority, 36.8% of the responses on critical trials followed that majority.",
       "why": "Write down your own estimate before you hear everyone else's.",
       "topic": "social",
       "series": "Obedience and the herd",
@@ -741,16 +743,16 @@
         "year": "1956",
         "locator": "Psychological Monographs 70(9), 1–70"
       },
-      "source_url": "https://doi.org/10.1037/h0093718",
+      "source_url": "https://eclass.uowm.gr/modules/document/file.php/NURED262/%CE%A0%CE%A1%CE%A9%CE%A4%CE%9F%CE%A4%CE%A5%CE%A0%CE%91%20%CE%91%CE%A1%CE%98%CE%A1%CE%91/Asch%20studies%20in%20independence%20and%20conformity%201956%20PM.pdf",
       "question": {
         "prompt": "How often did answers go with the wrong majority on critical trials?",
-        "answer": "Roughly a third of the time, on average."
+        "answer": "36.8% of responses on the critical trials, a little over a third."
       }
     },
     {
       "id": "ASCH-02",
       "headline": "People differ",
-      "body": "Responses to Asch's wrong majority varied. Some people agreed on nearly every critical trial, while roughly a quarter never agreed with it at all.",
+      "body": "Responses to Asch’s wrong majority varied. Some people agreed with it on almost every critical trial; 29 of the 123 participants in the experimental groups never agreed with it.",
       "why": "Do not assume everyone in a group feels the same pressure to agree.",
       "topic": "social",
       "series": "Obedience and the herd",
@@ -762,7 +764,7 @@
         "year": "1956",
         "locator": "Psychological Monographs 70(9), 1–70"
       },
-      "source_url": "https://doi.org/10.1037/h0093718",
+      "source_url": "https://eclass.uowm.gr/modules/document/file.php/NURED262/%CE%A0%CE%A1%CE%A9%CE%A4%CE%9F%CE%A4%CE%A5%CE%A0%CE%91%20%CE%91%CE%A1%CE%98%CE%A1%CE%91/Asch%20studies%20in%20independence%20and%20conformity%201956%20PM.pdf",
       "question": {
         "prompt": "Did everyone in Asch's experiment give in to the group equally?",
         "answer": "No. Some agreed with the wrong group often, while others never did."
@@ -771,7 +773,7 @@
     {
       "id": "MAR-01",
       "headline": "More than a marshmallow",
-      "body": "The marshmallow test is remembered as \"waiting predicts success\", but the 2018 replication with a bigger and more varied sample found the effect much smaller once family background was accounted for.",
+      "body": "A 2018 conceptual replication found that waiting at age four predicted later achievement more weakly than earlier studies suggested. The link shrank further after accounting for family background, early cognitive ability and the home environment.",
       "why": "Before treating a childhood task as a forecast, check what else differs between the children.",
       "topic": "psychology",
       "series": "Self-control and habits",
@@ -779,13 +781,13 @@
       "rights": "paraphrase-only",
       "citation": {
         "author": "Tyler W. Watts, Greg J. Duncan & Haonan Quan",
-        "work": "Revisiting the Marshmallow Test",
+        "work": "Revisiting the Marshmallow Test: A Conceptual Replication Investigating Links Between Early Delay of Gratification and Later Outcomes",
         "year": "2018",
         "locator": "Psychological Science 29(7), 1159–1177"
       },
-      "source_url": "https://doi.org/10.1177/0956797618761661",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075/",
       "question": {
-        "prompt": "What happened to the link between delay and later achievement after family background was considered?",
+        "prompt": "How did accounting for family background, early ability and home environment change the link with later achievement?",
         "answer": "It got much smaller."
       }
     },
@@ -804,7 +806,7 @@
         "year": "1972",
         "locator": "Journal of Personality and Social Psychology 21(2), 204–218"
       },
-      "source_url": "https://doi.org/10.1037/h0032198",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/5010404/",
       "question": {
         "prompt": "What helped children wait longer in the delay experiments?",
         "answer": "An out-of-sight reward or a distraction that moved attention away from it."
@@ -825,7 +827,7 @@
         "year": "1978",
         "locator": "Psychopharmacology 58, 175–179"
       },
-      "source_url": "https://doi.org/10.1007/BF00426903",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/98787/",
       "question": {
         "prompt": "What did the original Rat Park comparison vary?",
         "answer": "Whether rats lived alone in standard cages or together in a more stimulating enclosure."
@@ -846,7 +848,7 @@
         "year": "1996",
         "locator": "Psychological Reports 78(2), 391–400"
       },
-      "source_url": "https://doi.org/10.2466/pr0.1996.78.2.391",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/9148292/",
       "question": {
         "prompt": "What does Rat Park not show?",
         "answer": "That social connection is a cure for human addiction."
@@ -867,7 +869,7 @@
         "year": "2007",
         "locator": "American Psychologist 62(6), 555–562"
       },
-      "source_url": "https://doi.org/10.1037/0003-066X.62.6.555",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/17874896/",
       "question": {
         "prompt": "What is wrong with the familiar story of 38 Kitty Genovese witnesses?",
         "answer": "It does not establish that 38 people saw the attack and chose to do nothing."
@@ -888,7 +890,7 @@
         "year": "1968",
         "locator": "Journal of Personality and Social Psychology 8(4), 377–383"
       },
-      "source_url": "https://doi.org/10.1037/h0025589",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/5645600/",
       "question": {
         "prompt": "Why might someone be slower to act when other bystanders are present?",
         "answer": "They may assume someone else will take responsibility."
@@ -909,7 +911,7 @@
         "year": "1920",
         "locator": "Journal of Applied Psychology 4(1), 25–29"
       },
-      "source_url": "https://doi.org/10.1037/h0071663",
+      "source_url": "https://web.mit.edu/curhan/www/docs/Articles/biases/4_J_Applied_Psychology_25_(Thorndike).pdf",
       "question": {
         "prompt": "What happens in a halo effect?",
         "answer": "Your impression of one trait colors judgments about other traits."
@@ -918,7 +920,7 @@
     {
       "id": "IKEA-02",
       "headline": "Built it yourself",
-      "body": "Labour turns into love only when the thing gets finished: in the IKEA experiments, people whose creations were taken apart did not overvalue them.",
+      "body": "In these experiments, participants valued things they made more highly when they finished them successfully. That extra valuation went away when they did not finish or when they built and then destroyed the item.",
       "why": "When you decide how much your own work is worth, compare it with an equivalent thing you did not make.",
       "topic": "decision-making",
       "series": "Why effort makes us love things",
@@ -930,7 +932,7 @@
         "year": "2012",
         "locator": "Journal of Consumer Psychology 22(3), 453–460"
       },
-      "source_url": "https://doi.org/10.1016/j.jcps.2011.08.002",
+      "source_url": "https://dash.harvard.edu/entities/publication/73120378-ce76-6bd4-e053-0100007fdf3b",
       "question": {
         "prompt": "In the IKEA-effect experiments, what had to happen before effort reliably raised valuation?",
         "answer": "People had to complete the work successfully."
@@ -951,7 +953,7 @@
         "year": "1993",
         "locator": "Psychological Science 4(6), 401–405"
       },
-      "source_url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+      "source_url": "https://www.ius.uzh.ch/dam/jcr:9ac245ec-ce2c-46a6-a620-77bf34f05d61/Kahneman%20et%20al.%20When%20More%20Pain%20is%20Preferred%20to%20Less.pdf",
       "question": {
         "prompt": "Why did many participants choose the longer cold-water trial to repeat?",
         "answer": "It ended slightly warmer and felt less painful at the end."
@@ -972,7 +974,7 @@
         "year": "1993",
         "locator": "Psychological Science 4(6), 401–405"
       },
-      "source_url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+      "source_url": "https://www.ius.uzh.ch/dam/jcr:9ac245ec-ce2c-46a6-a620-77bf34f05d61/Kahneman%20et%20al.%20When%20More%20Pain%20is%20Preferred%20to%20Less.pdf",
       "question": {
         "prompt": "Which part of an experience can disproportionately shape how you remember it?",
         "answer": "Its ending; intense moments can matter too."
@@ -993,7 +995,7 @@
         "year": "1978",
         "locator": "Journal of Personality and Social Psychology 36(8), 917–927"
       },
-      "source_url": "https://doi.org/10.1037/0022-3514.36.8.917",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/690806/",
       "question": {
         "prompt": "Did the lottery study follow the same people back to their original happiness levels?",
         "answer": "No. It compared groups and did not measure everyone's happiness before the event."
@@ -1014,28 +1016,29 @@
         "year": "2004",
         "locator": "Ecco"
       },
-      "source_url": "https://en.wikipedia.org/wiki/Paradox_of_choice",
+      "source_url": "https://search.worldcat.org/title/64265862",
       "question": {
         "prompt": "Why can more options make a decision harder?",
         "answer": "They create more comparisons and more alternatives to second-guess."
-      }
+      },
+      "also_source_url": "https://www.harpercollins.com/products/the-paradox-of-choice-barry-schwartz"
     },
     {
       "id": "POC-02",
       "headline": "The smaller display",
-      "body": "In the jam experiment discussed by Schwartz, a large display attracted more attention, but a smaller display led to more purchases. It tested what people did, not whether all larger selections feel worse.",
+      "body": "Larger jam displays drew more people over to the table, but more of those who stopped at the smaller display bought a jar. In this experiment, attracting attention did not mean more sales.",
       "why": "When presenting options, make comparison easy before adding more variety.",
       "topic": "decision-making",
       "series": "Too much choice",
       "type": "book",
       "rights": "paraphrase-only",
       "citation": {
-        "author": "Sheena S. Iyengar & Mark R. Lepper; discussed by Barry Schwartz",
+        "author": "Sheena S. Iyengar & Mark R. Lepper",
         "work": "When Choice Is Demotivating: Can One Desire Too Much of a Good Thing?",
         "year": "2000",
         "locator": "Journal of Personality and Social Psychology 79(6), 995–1006"
       },
-      "source_url": "https://doi.org/10.1037/0022-3514.79.6.995",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/11138768/",
       "question": {
         "prompt": "Which jam display generated more purchases in the field experiment?",
         "answer": "The smaller display, although the larger one attracted more attention."
@@ -1044,7 +1047,7 @@
     {
       "id": "DK-01",
       "headline": "Confidence needs feedback",
-      "body": "In tasks involving humor, grammar and reasoning, lower scorers often overestimated their standing, and many higher scorers underrated their relative performance. The results do not show that all beginners are overconfident.",
+      "body": "In tasks involving humor, grammar and logic, the lowest scorers overestimated their rank compared with other participants. This result does not show that all beginners are overconfident.",
       "why": "Check a sample of your work against an objective standard rather than trusting how capable you feel.",
       "topic": "learning",
       "series": "Knowing yourself",
@@ -1056,7 +1059,7 @@
         "year": "1999",
         "locator": "Journal of Personality and Social Psychology 77(6), 1121–1134"
       },
-      "source_url": "https://doi.org/10.1037/0022-3514.77.6.1121",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/10626367/",
       "question": {
         "prompt": "What did low scorers tend to get wrong?",
         "answer": "They overestimated how well they did relative to others."
@@ -1077,7 +1080,7 @@
         "year": "1968",
         "locator": "Holt, Rinehart and Winston"
       },
-      "source_url": "https://en.wikipedia.org/wiki/Pygmalion_effect",
+      "source_url": "https://gwern.net/doc/statistics/bias/1968-rosenthal-pygmalionintheclassroom.pdf",
       "question": {
         "prompt": "How were the children labeled likely to bloom selected?",
         "answer": "At random, not because a test showed unusual potential."
@@ -1098,7 +1101,7 @@
         "year": "1967",
         "locator": "Journal of Experimental Psychology 74(1), 1–9"
       },
-      "source_url": "https://doi.org/10.1037/h0024514",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/6032570/",
       "question": {
         "prompt": "What earlier experience interfered with later escape in the original experiments?",
         "answer": "Exposure to shocks the dogs could not control."
@@ -1119,7 +1122,7 @@
         "year": "2016",
         "locator": "Psychological Review 123(4), 349–367"
       },
-      "source_url": "https://doi.org/10.1037/rev0000033",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136/",
       "question": {
         "prompt": "In the revised theory, what is learned?",
         "answer": "That an action can control an outcome."
@@ -1135,12 +1138,12 @@
       "type": "study",
       "rights": "paraphrase-only",
       "citation": {
-        "author": "Leon Festinger & James M. Carlsmith",
+        "author": "Leon Festinger & James Merrill Carlsmith",
         "work": "Cognitive Consequences of Forced Compliance",
         "year": "1959",
         "locator": "Journal of Abnormal and Social Psychology 58(2), 203–210"
       },
-      "source_url": "https://doi.org/10.1037/h0041593",
+      "source_url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Festinger_Carlsmith_1959_Cognitive_consequences_of_forced_compliance.pdf",
       "question": {
         "prompt": "Which group rated the boring tasks more favorably afterward?",
         "answer": "The participants paid $1 to describe the tasks as enjoyable."
@@ -1149,7 +1152,7 @@
     {
       "id": "SPOT-01",
       "headline": "The shirt nobody saw",
-      "body": "Students wearing an embarrassing shirt estimated that nearly half of the people in the room noticed it. The actual proportion was much lower.",
+      "body": "Students who wore a potentially embarrassing T-shirt expected more other people to remember the image on it than actually did.",
       "why": "An awkward moment may be much more memorable to you than to the people around you.",
       "topic": "social",
       "series": "Social fear",
@@ -1161,10 +1164,10 @@
         "year": "2000",
         "locator": "Journal of Personality and Social Psychology 78(2), 211–222"
       },
-      "source_url": "https://doi.org/10.1037/0022-3514.78.2.211",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
       "question": {
-        "prompt": "What did the embarrassed shirt wearers overestimate?",
-        "answer": "How many other people noticed the shirt."
+        "prompt": "What did the students wearing the embarrassing T-shirt overestimate?",
+        "answer": "How many other people would remember the image on the shirt."
       }
     },
     {
@@ -1182,7 +1185,7 @@
         "year": "1994",
         "locator": "Journal of Personality and Social Psychology 67(3), 366–381"
       },
-      "source_url": "https://doi.org/10.1037/0022-3514.67.3.366",
+      "source_url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
       "question": {
         "prompt": "What information do people often underuse when forecasting how long a task will take?",
         "answer": "Their own actual completion times for similar tasks."
@@ -1203,7 +1206,7 @@
         "year": "1985",
         "locator": "Organizational Behavior and Human Decision Processes 35(1), 124–140"
       },
-      "source_url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+      "source_url": "https://principallyuncertain.com/wp-content/uploads/2017/05/Arkes-Blumer-1985-The-Psychology-of-Sunk-Cost-Organizational-Behavior-and-HUmand-Decision-Processes-35.pdf",
       "question": {
         "prompt": "What should matter when you decide whether to keep going?",
         "answer": "The future costs and benefits, not the investment you cannot recover."
@@ -1224,7 +1227,7 @@
         "year": "2003",
         "locator": "Science 302(5649), 1338–1339"
       },
-      "source_url": "https://doi.org/10.1126/science.1091721",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/14631022/",
       "question": {
         "prompt": "How do opt-in and opt-out rules differ?",
         "answer": "Opt-in requires an action to register; opt-out requires an action not to be treated as a donor."
@@ -1245,7 +1248,7 @@
         "year": "1968",
         "locator": "Journal of Personality and Social Psychology 9(2 Pt 2), 1–27"
       },
-      "source_url": "https://doi.org/10.1037/h0025848",
+      "source_url": "https://cdn.isr.umich.edu/pubFiles/historicPublications/Theattitudinaleffects_2360_.PDF",
       "question": {
         "prompt": "What can happen after repeated exposure to a neutral stimulus?",
         "answer": "It can become more liked, even without a new reason to like it."
@@ -1264,9 +1267,9 @@
         "author": "Mihaly Csikszentmihalyi",
         "work": "Flow: The Psychology of Optimal Experience",
         "year": "1990",
-        "locator": "Harper & Row"
+        "locator": "Harper & Row, chapter 4: The Conditions of Flow"
       },
-      "source_url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
+      "source_url": "https://ww2.coastal.edu/clee/Public/Coastal/EDIT670/_reading/M04_The-Conditions-of-Flow.pdf",
       "question": {
         "prompt": "What balance makes flow more likely?",
         "answer": "A demanding task with a challenge roughly matched to your skills."
@@ -1275,7 +1278,7 @@
     {
       "id": "TEST-01",
       "headline": "Recall before rereading",
-      "body": "Testing yourself beats re-reading: retrieval practice gave better long-term retention than spending the same time studying again.",
+      "body": "After reading short passages, students who practiced recalling the text remembered more after two days and a week than students who reread it. Rereading did better on the immediate test.",
       "why": "Close your notes and explain a key idea before looking at it again.",
       "topic": "learning",
       "series": "Learning how to learn",
@@ -1287,16 +1290,16 @@
         "year": "2006",
         "locator": "Psychological Science 17(3), 249–255"
       },
-      "source_url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
       "question": {
         "prompt": "Which helped more on the delayed memory test?",
-        "answer": "Trying to retrieve what you learned rather than only studying it again."
+        "answer": "Trying to retrieve what you learned rather than just reading the passage again."
       }
     },
     {
       "id": "EGO-01",
       "headline": "Willpower is not fuel",
-      "body": "A 23-lab replication did not find clear evidence for ego depletion using its protocol. A later 36-lab test found an effect much smaller than earlier literature suggested. These tests weakened the simple claim that exerting self-control reliably drains a common resource.",
+      "body": "A 23-lab replication found no clear evidence for ego depletion using its protocol. A later 36-lab test also found no clear effect in its preregistered analysis. Neither settles every version of the hypothesis.",
       "why": "Do not use one metaphor about willpower to explain every time you feel tired or distracted.",
       "topic": "psychology",
       "series": "Myths worth breaking",
@@ -1308,11 +1311,12 @@
         "year": "2016; 2021",
         "locator": "Perspectives on Psychological Science 11(4), 546–573; Psychological Science 32(10), 1566–1581"
       },
-      "source_url": "https://doi.org/10.1177/1745691616652873",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/27474142/",
       "question": {
         "prompt": "What did multi-lab tests do to the original ego-depletion claim?",
         "answer": "They weakened confidence that the effect was large and reliable."
-      }
+      },
+      "also_source_url": "https://www.dare.uva.nl/id/6800120a-4f24-431f-b252-5d82fba78d1b"
     },
     {
       "id": "q06",
@@ -1334,7 +1338,7 @@
       "topic": "stoicism",
       "rights": "public-domain",
       "type": "book",
-      "quote": "Remember that it is not he who gives abuse or blows, who affronts, but the view we take of these things as insulting.",
+      "quote": "Remember that it is not he who gives abuse or blows who affronts; but the view we take of these things as insulting.",
       "citation": {
         "author": "Epictetus",
         "work": "Enchiridion",
@@ -1342,10 +1346,10 @@
         "year": "1865",
         "locator": "§20"
       },
-      "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
       "verified": {
-        "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
       }
     },
     {
@@ -1368,7 +1372,7 @@
       "topic": "stoicism",
       "rights": "public-domain",
       "type": "book",
-      "quote": "The body is to everyone the proper measure of its possessions, as the foot is of the shoe.",
+      "quote": "The body is to every one the proper measure of its possessions, as the foot is of the shoe.",
       "citation": {
         "author": "Epictetus",
         "work": "Enchiridion",
@@ -1376,10 +1380,10 @@
         "year": "1865",
         "locator": "§39"
       },
-      "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "source_url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf",
       "verified": {
-        "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "against": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/1477/Epictetus_0755_EBk_v6.0.pdf"
       }
     },
     {
@@ -1453,7 +1457,7 @@
     {
       "id": "q12",
       "headline": "The dog",
-      "body": "Animals cannot say \"this is mine, that is yours; I will give this for that.\" Trade by agreement is a human habit, and it is why specialisation can grow.",
+      "body": "Smith says he has not observed other animals trading by agreement as humans do. For him, the ability to trade helps explain why people can specialize.",
       "why": "Every trade you make rests on an agreement both sides expect to keep. That expectation is the infrastructure.",
       "question": {
         "prompt": "Smith points out that nobody has ever seen a dog do one thing with another dog. What is it?",
@@ -1555,7 +1559,7 @@
     {
       "id": "q15",
       "headline": "Invisible hand",
-      "body": "He intends only his own gain, and is led to promote an end he did not intend. Smith adds that society is not always the worse for it.",
+      "body": "Smith describes a merchant who prefers to invest at home for his own security and gain. In doing so, he may promote an outcome he did not set out to produce.",
       "why": "Good outcomes often come from ordinary self-interest plus rules, not from anyone's master plan.",
       "question": {
         "prompt": "In Smith's famous passage, the merchant who prefers domestic industry is led by an invisible hand to do what?",
@@ -1623,7 +1627,7 @@
     {
       "id": "q17",
       "headline": "Small leak",
-      "body": "Many a little makes a mickle. A small leak will sink a great ship. The small recurring cost, not the one big purchase, is what drains people.",
+      "body": "Franklin warns that small expenses can add up. He compares a small recurring expense to a leak that can sink a ship.",
       "why": "Add up your smallest recurring charges. That is usually where the money went.",
       "question": {
         "prompt": "Poor Richard warns about one kind of expense in particular. Which?",
@@ -1646,7 +1650,7 @@
         "work": "The Way to Wealth",
         "translator": "",
         "year": "1758",
-        "locator": "Poor Richard Improved"
+        "locator": "Poor Richard Improved, §III"
       },
       "source_url": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
       "verified": {
@@ -1691,7 +1695,7 @@
     {
       "id": "q19",
       "headline": "In herds",
-      "body": "The crowd goes mad together and recovers singly. That gap between the two speeds is where most of the money is lost.",
+      "body": "In his preface, Mackay suggests that people join a collective frenzy together but regain their judgment individually.",
       "why": "If your reason arrives one by one while the crowd moves as a herd, you will usually be late in both directions.",
       "question": {
         "prompt": "Mackay, writing about crowds and manias, says people go mad in herds and then recover how?",
@@ -1725,7 +1729,7 @@
     {
       "id": "q20",
       "headline": "Golden bait",
-      "body": "Many grew suddenly rich, and a golden bait hung temptingly before the people. Everyone assumed the passion for tulips would last forever.",
+      "body": "Mackay describes how stories of sudden riches drew people into tulip trading and how buyers expected demand to last. He wrote this account two centuries after the events.",
       "why": "A rising price is evidence of a crowd, not of value. The bait is the rise itself.",
       "question": {
         "prompt": "In Mackay's account of the tulip mania, what did the first big price rises do to ordinary people?",
@@ -1793,7 +1797,7 @@
     {
       "id": "q22",
       "headline": "Settled opinions",
-      "body": "Once a question stops feeling open, we stop examining it. Mill calls it the deep slumber of a decided opinion.",
+      "body": "Once an idea feels settled, we stop examining it. Mill quotes another author calling this the deep slumber of a decided opinion.",
       "why": "Your firmest beliefs are the ones you have not inspected in years. Those deserve the audit.",
       "question": {
         "prompt": "Mill names a tendency of mankind as the cause of half our errors. What is it?",
@@ -1878,7 +1882,7 @@
       "topic": "logic",
       "rights": "public-domain",
       "type": "book",
-      "quote": "But the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation",
+      "quote": "But the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation; those who dissent from the opinion, still more than those who hold it.",
       "citation": {
         "author": "John Stuart Mill",
         "work": "On Liberty",
@@ -1997,7 +2001,7 @@
     {
       "id": "q28",
       "headline": "Magistrate",
-      "body": "Custom rules life more than argument does, which is why he says to acquire good customs early, while the habit is still cheap to set.",
+      "body": "Bacon calls custom a ruling force in life. He recommends forming good habits early because habit is easiest to shape when young.",
       "why": "You do not rise to your intentions; you fall to your defaults.",
       "question": {
         "prompt": "Bacon calls custom the principal magistrate of what?",
@@ -2031,7 +2035,7 @@
     {
       "id": "q29",
       "headline": "Extension",
-      "body": "Give their statement the widest possible sense and yours the narrowest. The exaggerated version is easy to knock down, and the audience rarely notices the swap.",
+      "body": "The tactic stretches the other person’s claim beyond what they meant. The wider version exposes it to objections that would not apply to the original claim.",
       "why": "If someone answers a stronger claim than you made, they are arguing with a version of you they built.",
       "question": {
         "prompt": "Schopenhauer's first stratagem in an argument is to do what with your opponent's claim?",
@@ -2048,7 +2052,7 @@
       "topic": "logic",
       "rights": "public-domain",
       "type": "book",
-      "quote": "This consists in carrying your opponent's proposition beyond its natural limits; in giving it as general a signification and as wide a sense as possible, so as to exaggerate it",
+      "quote": "This consists in carrying your opponent's proposition beyond its natural limits; in giving it as general a signification and as wide a sense as possible, so as to exaggerate it;",
       "citation": {
         "author": "Arthur Schopenhauer",
         "work": "The Art of Controversy",

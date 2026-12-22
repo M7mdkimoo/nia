@@ -46,6 +46,7 @@
   let initialized = false;
   window.LemmaProgress = Object.freeze({
     load,
+    preferredLanguage() { return read(key)?.lang || read(legacyKey)?.lang || 'en'; },
     persist(state) { try { localStorage.setItem(key,JSON.stringify(state)); return true; } catch (_) { return false; } },
     entitlements: () => ({archive:true, since:null}),
     identity: () => ({...identity}),

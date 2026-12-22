@@ -518,3 +518,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
 
 .voice-note{margin:-5px 0 10px;color:var(--ink-3);font-size:12px;line-height:1.45}
 .tools button:disabled{opacity:.7;cursor:default}
+
+.finish-note{margin:13px 0 7px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper-hi);color:var(--green)}
+.finish-note p{margin:3px 0 0;color:var(--ink-2);font-size:14px}
+.finish-note strong{font-size:14px}
+.completed-bank{margin:7px 0}
+@media(max-width:340px){.lang-grid button{padding-inline:9px;font-size:13px;align-items:center}.nav button{font-size:11px}.profileLinks .btn{min-height:44px;padding-inline:8px}}
