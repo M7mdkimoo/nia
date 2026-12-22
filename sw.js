@@ -1,45 +1,19 @@
-/* Nia service worker — offline after first load. */
-const CACHE = 'nia-v1';
-const ASSETS = [
-  './',
-  './index.html',
-  './app.css',
-  './app.js',
-  './i18n.js',
-  './questions.js',
-  './manifest.webmanifest',
-  './nia-192.png',
-  './nia-512.png',
-  './nia-touch.png'
-];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-
-  e.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+/* Install the vocabulary and reader together. Serve a fresh release online, with an offline fallback. */
+const CACHE='lemma-v2';
+const SHELL=['./','./index.html','./app.css?v=lemma2','./i18n.js?v=lemma2','./progress.js?v=lemma2','./app.js?v=lemma2','./cards.json','./manifest.webmanifest','./nia-192.png','./nia-512.png','./nia-touch.png','./nia-favicon.png'];
+const allowed=new Set(SHELL.map(path=>new URL(path,self.registration.scope).href));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key==='nia-v1'||(key.startsWith('lemma-')&&key!==CACHE)).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)||url.origin!==location.origin)return;
+  if(req.mode==='navigate'){
+    event.respondWith(fetch(req).catch(()=>caches.match('./index.html')));return;
+  }
+  if(!allowed.has(req.url))return;
+  event.respondWith(caches.open(CACHE).then(async cache=>{
+    const hit=await cache.match(req);if(hit&&!url.pathname.endsWith('/cards.json'))return hit;
+    try{const fresh=await fetch(req);if(fresh.ok){await cache.put(req,fresh.clone());return fresh;}return hit||fresh;}
+    catch(err){if(hit)return hit;throw err;}
+  }));
 });

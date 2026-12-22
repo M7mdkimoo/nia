@@ -1,0 +1,2100 @@
+{
+  "schema": 1,
+  "cards": [
+    {
+      "id": "ENCH-01",
+      "headline": "Two piles",
+      "body": "Epictetus opens with one test: sort everything into what your own actions decide and what they do not, then stop spending worry on the second pile.",
+      "why": "Before you react, name one action that is yours to take.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Some things are in our control and others not. Things in our control are opinion, pursuit, desire, aversion, and, in a word, whatever are our own actions.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§1"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "Epictetus opens with one test. Which of these four is inside your own power?",
+        "answer": "Your opinion, your aim and your desire",
+        "options": [
+          "Your reputation among people you have not met",
+          "Your opinion, your aim and your desire",
+          "The body you were born with",
+          "What other people decide to do"
+        ],
+        "correct": 1,
+        "explanation": "He divides everything into two piles: what is ours and what is not. Ours are opinion, aim, desire, aversion. Not ours are body, property, reputation, office."
+      },
+      "legacy_ids": [
+        "q01"
+      ],
+      "alternate": {
+        "quote": "There are things which are within our power, and there are things which are beyond our power. Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§1"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-02",
+      "headline": "Not the thing",
+      "body": "You are not disturbed by events, only by the opinion you form about them: the same death that terrifies you looked ordinary to Socrates.",
+      "why": "Separate what happened from what you told yourself about it.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Men are disturbed, not by things, but by the principles and notions which they form concerning things.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§5"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "According to Epictetus, what actually disturbs a person?",
+        "answer": "The views they take of those events",
+        "options": [
+          "The events that happen to them",
+          "The views they take of those events",
+          "Other people's bad intentions",
+          "A run of bad luck"
+        ],
+        "correct": 1,
+        "explanation": "Death is not terrible in itself, he says; the terror is our notion that it is. When we are disturbed, he tells us to blame our own view before blaming anyone else."
+      },
+      "legacy_ids": [
+        "q02"
+      ],
+      "alternate": {
+        "quote": "Men are disturbed not by things, but by the views which they take of things.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§5"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-03",
+      "headline": "Wish it so",
+      "body": "Stop demanding that events happen as you wish and start wishing them as they do; that is the whole instruction, and it takes a lifetime to obey.",
+      "why": "Accept the facts before deciding how to act on them.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Don't demand that things happen as you wish, but wish that they happen as they do happen, and you will go on well.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§8"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "Epictetus says: do not demand that events happen as you wish. What does he ask instead?",
+        "answer": "Wish that events happen as they do happen",
+        "options": [
+          "Wish that events happen as they do happen",
+          "Avoid situations you cannot control",
+          "Work harder until events obey you",
+          "Stop wanting anything at all"
+        ],
+        "correct": 0,
+        "explanation": "The instruction is not to want less, but to want what is actually there. He promises a tranquil flow of life from that single change of direction."
+      },
+      "legacy_ids": [
+        "q03"
+      ],
+      "alternate": {
+        "quote": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§8"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-04",
+      "headline": "Held for now",
+      "body": "Think of loss as returning something you were allowed to hold. Epictetus compares possessions to what a guest looks after in a hotel.",
+      "why": "You can care for something deeply without assuming it is yours forever.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Never say of anything, \"I have lost it\"; but, \"I have returned it.\"",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§11"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "How does Epictetus want you to speak about something you have lost?",
+        "answer": "\"I have restored it.\"",
+        "options": [
+          "\"I have lost it.\"",
+          "\"It was never really mine.\"",
+          "\"I have restored it.\"",
+          "\"I should have kept it safer.\""
+        ],
+        "correct": 2,
+        "explanation": "Everything you hold was given to you for a time, he says, the way a traveller holds a room at an inn. The thing returns to where it came from; you were never the owner."
+      },
+      "legacy_ids": [
+        "q04"
+      ],
+      "alternate": {
+        "quote": "Never say of anything, “I have lost it,” but, “I have restored it.”",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§11"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-05",
+      "headline": "The dinner table",
+      "body": "Life is a dinner party: take what comes round with a moderate hand, do not stretch for what has not reached you, and let what passes by pass.",
+      "why": "When an opportunity hasn't arrived, do not let wanting it take over the meal you are already having.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Remember that you must behave in life as at a dinner party. Is anything brought around to you? Put out your hand and take your share with moderation. Does it pass by you? Don't stop it.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§15"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "What should you do when the dish passes you by?",
+        "answer": "Let it pass rather than trying to stop it."
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-06",
+      "headline": "Play your part",
+      "body": "You are an actor handed a part, long or short, beggar or governor; your business is to play it well, not to choose it.",
+      "why": "Judge your effort by what you did with your role, not by whether you got the role you wanted.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "For this is your business, to act well the character assigned you; to choose it is another's.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§17"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "Epictetus compares you to an actor in a drama. What is your job?",
+        "answer": "To act the part you were given, well",
+        "options": [
+          "To choose which part you play",
+          "To act the part you were given, well",
+          "To rewrite the script when it goes badly",
+          "To watch the other actors closely"
+        ],
+        "correct": 1,
+        "explanation": "The Author picks the part: short or long, poor man or ruler. Your business is to act the given part well; choosing it belongs to someone else."
+      },
+      "legacy_ids": [
+        "q05"
+      ],
+      "alternate": {
+        "quote": "For this is your business—to act well the given part, but to choose it belongs to another.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§17"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-07",
+      "headline": "A broken cup",
+      "body": "A broken cup seems ordinary when it happens to your neighbor but feels different when it is your own. Epictetus says to apply the same perspective to both.",
+      "why": "If an accident feels personal, ask what you would say if it happened to someone else.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Be assured, then, that when your own cup likewise is broken, you ought to be affected just as when another's cup was broken.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§26"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "How does Epictetus suggest reacting when your own cup breaks?",
+        "answer": "With the same perspective you use when someone else's cup breaks."
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-08",
+      "headline": "Two handles",
+      "body": "Everything has two handles, one you can carry it by and one you cannot: with a brother who wronged you, carry it by \"he is my brother\", not by \"he was unjust\".",
+      "why": "Choose a way to understand a conflict that lets you respond without denying the harm.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Everything has two handles, the one by which it may be carried, the other by which it cannot.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§43"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "Your brother treats you unjustly. Epictetus says every situation has two handles. Which one can you carry it by?",
+        "answer": "The handle of the fact that he is your brother",
+        "options": [
+          "The handle of his injustice",
+          "The handle of your anger",
+          "The handle of the fact that he is your brother",
+          "The handle of who else is watching"
+        ],
+        "correct": 2,
+        "explanation": "Grasp the injustice and the thing cannot be borne. Grasp the fact that he is your brother, that you were raised together, and it can."
+      },
+      "legacy_ids": [
+        "q08"
+      ],
+      "alternate": {
+        "quote": "Everything has two handles: one by which it may be borne, another by which it cannot.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§43"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-09",
+      "headline": "Speak when needed",
+      "body": "Epictetus advises restraint in company: speak briefly when needed and do not fill the silence with gossip or talk about contests.",
+      "why": "Before filling a silence, ask if what you are about to say adds anything.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Be for the most part silent, or speak merely what is necessary, and in few words.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§33"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "What sort of speech does Epictetus advise in company?",
+        "answer": "Speak briefly when necessary rather than filling the silence."
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "ENCH-10",
+      "headline": "Look at your part",
+      "body": "Epictetus treats how you assign blame as a sign of progress. A person making progress does not blame others, and looks first to their own part when something gets in the way.",
+      "why": "When you are blocked, first look for a response you can change instead of searching for someone to blame.",
+      "topic": "stoicism",
+      "series": "Epictetus: 10 rules from the Enchiridion",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "The marks of a proficient are, that he censures no one, praises no one, blames no one, accuses no one, says nothing concerning himself as being anybody, or knowing anything:",
+      "citation": {
+        "author": "Epictetus",
+        "work": "The Enchiridion",
+        "translator": "Elizabeth Carter",
+        "year": "1758",
+        "locator": "§48"
+      },
+      "source_url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "question": {
+        "prompt": "What marks the person Epictetus calls vulgar?",
+        "answer": "They look for help or harm only from externals",
+        "options": [
+          "They talk too much in public",
+          "They look for help or harm only from externals",
+          "They have no education",
+          "They chase pleasure"
+        ],
+        "correct": 1,
+        "explanation": "The vulgar person expects help and harm to come from outside. The philosopher looks to himself for both, and blames no one."
+      },
+      "legacy_ids": [
+        "q09"
+      ],
+      "alternate": {
+        "quote": "The condition and characteristic of a vulgar person is that he never looks for either help or harm from himself, but only from externals.",
+        "citation": {
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "translator": "Thomas Wentworth Higginson",
+          "year": "1865",
+          "locator": "§48"
+        },
+        "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "verified": {
+          "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+          "date": "2026-12-22"
+        }
+      },
+      "verified": {
+        "against": "https://classics.mit.edu/Epictetus/epicench.html",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-01",
+      "headline": "A list of debts",
+      "body": "Marcus Aurelius opens Meditations by naming people who shaped him and what he learned from them. It reads like a list of debts that are not about money.",
+      "why": "Name a person who taught you something and the exact habit you learned from them.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Of my grandfather Verus I have learned to be gentle and meek, and to refrain from all anger and passion.",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, opening (§1)"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What does Marcus Aurelius list at the beginning of Meditations?",
+        "answer": "People he learned from and what each taught him."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-02",
+      "headline": "Do your work",
+      "body": "From his guardian: endure labour, need few things, do the work yourself instead of handing it to others, and do not meddle in many businesses.",
+      "why": "When you are spread thin, finish one necessary thing rather than adding another commitment.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "Moreover, to endure labour; nor to need many things; when I have anything to do, to do it myself rather than by others; not to meddle with many businesses; and not easily to admit of any slander.",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §2"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What habit did Marcus learn from the person who raised him?",
+        "answer": "Do his own work, make do with less and avoid taking on too much."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-03",
+      "headline": "Read past the surface",
+      "body": "From Rusticus: read with diligence, and do not rest satisfied with a light and superficial knowledge.",
+      "why": "Before repeating a claim, check whether you really understand the argument behind it.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "To read with diligence; not to rest satisfied with a light and superficial knowledge, nor quickly to assent to things commonly spoken of:",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §4"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What kind of reading did Rusticus teach Marcus to avoid?",
+        "answer": "Reading that settles for a shallow understanding."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-04",
+      "headline": "Stay yourself",
+      "body": "From Apollonius: be the same man in sharp pain, after the loss of a child, and through long illness.",
+      "why": "During a hard period, pick one thing you can do that still reflects your values.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "and always, whether in the sharpest pains, or after the loss of a child, or in long diseases, to be still the same man;",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §5"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What did Apollonius model under pain or grief?",
+        "answer": "Remaining the same person even under painful circumstances."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-05",
+      "headline": "Make time for people",
+      "body": "Alexander the Platonic taught Marcus not to use lack of time as a habitual excuse to put off what he owed friends.",
+      "why": "If you cannot talk now, offer a real time instead of making busyness a permanent answer.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "IX. Of Alexander the Platonic, not often nor without great necessity to say, or to write to any man in a letter, 'I am not at leisure'; nor in this manner still to put off those duties, which we owe to our friends and acquaintances (to every one in his kind) under pretence of urgent affairs.",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §9"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What excuse did Alexander tell Marcus not to lean on?",
+        "answer": "Saying he had no time for people he owed attention to."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-06",
+      "headline": "Neither rush nor stall",
+      "body": "From Claudius Maximus: never wonder at anything, never be in haste and yet never slow, and do your business thoroughly and without complaining.",
+      "why": "Work at a steady pace so that thoroughness does not turn into delay.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "His manner was, never to wonder at anything; never to be in haste, and yet never slow:",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §12"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "How did Maximus handle the pace of his work?",
+        "answer": "He was neither in a hurry nor slow."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MED-07",
+      "headline": "Listen before deciding",
+      "body": "From his adoptive father: no vanity in honours, patient hearing of others, and the same man when he returns to an interrupted task.",
+      "why": "When interrupted, return to the task with the same care rather than trying to compensate by rushing.",
+      "topic": "stoicism",
+      "series": "Marcus Aurelius: the debt list (Meditations Book 1)",
+      "type": "book",
+      "rights": "public-domain",
+      "quote": "he was ever found when he went about it again, the same man that he was before. His accurate examination of things in consultations, and patient hearing of others.",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book I, §13"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "question": {
+        "prompt": "What did Marcus admire about his adoptive father when work was interrupted?",
+        "answer": "He came back to it with the same care and steadiness."
+      },
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "MIL-01",
+      "headline": "Obeying an authority",
+      "body": "In Milgram's published 40-man laboratory condition, all participants continued to at least 300 volts and 26 went to the highest indicated setting, 450 volts. The shocks were simulated.",
+      "why": "Before following a harmful instruction, stop to ask whether the authority is entitled to give it.",
+      "topic": "social",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Stanley Milgram",
+        "work": "Behavioral Study of Obedience",
+        "year": "1963",
+        "locator": "Journal of Abnormal and Social Psychology 67(4), 371–378"
+      },
+      "source_url": "https://doi.org/10.1037/h0040525",
+      "question": {
+        "prompt": "In Milgram's original published laboratory condition, how many of the 40 men continued to the highest indicated level?",
+        "answer": "26 of 40, or 65%. The shocks were simulated."
+      }
+    },
+    {
+      "id": "MIL-02",
+      "headline": "Borrowed responsibility",
+      "body": "Milgram proposed that obedience can involve seeing yourself as an instrument of an authority rather than as the person who decides. He called this the agentic state; it is an explanation he proposed, not a settled finding.",
+      "why": "Hearing that someone else is responsible does not remove your ability to choose.",
+      "topic": "social",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Stanley Milgram",
+        "work": "Obedience to Authority: An Experimental View",
+        "year": "1974",
+        "locator": "Harper & Row, chapter 11: The Process of Obedience"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Milgram_experiment",
+      "question": {
+        "prompt": "What did Milgram mean by the agentic state?",
+        "answer": "Seeing yourself as carrying out an authority's wishes rather than making your own decision."
+      }
+    },
+    {
+      "id": "SPE-01",
+      "headline": "A famous story questioned",
+      "body": "The Stanford prison study is the story everyone tells about power corrupting, but the archives show the guards were pushed to act tough and Zimbardo ended it on day 6.",
+      "why": "When a famous experiment is used to explain something, check what the researchers actually asked people to do.",
+      "topic": "psychology",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Craig Haney, Curtis Banks & Philip Zimbardo; Thibault Le Texier",
+        "work": "Interpersonal Dynamics in a Simulated Prison; Debunking the Stanford Prison Experiment",
+        "year": "1973; 2019",
+        "locator": "International Journal of Criminology and Penology 1, 69–97; American Psychologist 74(7), 823–839"
+      },
+      "source_url": "https://doi.org/10.1037/amp0000401",
+      "question": {
+        "prompt": "Why is the Stanford prison study weak evidence that power alone causes cruelty?",
+        "answer": "Some guards were pushed to act tough; their behavior was not an unprompted result of their roles."
+      }
+    },
+    {
+      "id": "SPE-02",
+      "headline": "Inside your own study",
+      "body": "Zimbardo took the role of superintendent in the prison simulation he was studying. Taking part in the setup makes it harder to separate participants' behavior from the researchers' influence.",
+      "why": "Separate the people running a test from the people shaping how participants act.",
+      "topic": "psychology",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Craig Haney, Curtis Banks & Philip Zimbardo; Thibault Le Texier",
+        "work": "Interpersonal Dynamics in a Simulated Prison; Debunking the Stanford Prison Experiment",
+        "year": "1973; 2019",
+        "locator": "International Journal of Criminology and Penology 1, 69–97; American Psychologist 74(7), 823–839"
+      },
+      "source_url": "https://doi.org/10.1037/amp0000401",
+      "question": {
+        "prompt": "What role did Zimbardo take in the simulation?",
+        "answer": "Prison superintendent, while also leading the study."
+      }
+    },
+    {
+      "id": "ASCH-01",
+      "headline": "An obviously wrong line",
+      "body": "Alone, people got Asch's line test wrong less than 1% of the time; with a room of actors all saying the wrong answer, about a third of the answers went with the room.",
+      "why": "Write down your own estimate before you hear everyone else's.",
+      "topic": "social",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Solomon E. Asch",
+        "work": "Studies of Independence and Conformity: I. A Minority of One Against a Unanimous Majority",
+        "year": "1956",
+        "locator": "Psychological Monographs 70(9), 1–70"
+      },
+      "source_url": "https://doi.org/10.1037/h0093718",
+      "question": {
+        "prompt": "How often did answers go with the wrong majority on critical trials?",
+        "answer": "Roughly a third of the time, on average."
+      }
+    },
+    {
+      "id": "ASCH-02",
+      "headline": "People differ",
+      "body": "Responses to Asch's wrong majority varied. Some people agreed on nearly every critical trial, while roughly a quarter never agreed with it at all.",
+      "why": "Do not assume everyone in a group feels the same pressure to agree.",
+      "topic": "social",
+      "series": "Obedience and the herd",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Solomon E. Asch",
+        "work": "Studies of Independence and Conformity: I. A Minority of One Against a Unanimous Majority",
+        "year": "1956",
+        "locator": "Psychological Monographs 70(9), 1–70"
+      },
+      "source_url": "https://doi.org/10.1037/h0093718",
+      "question": {
+        "prompt": "Did everyone in Asch's experiment give in to the group equally?",
+        "answer": "No. Some agreed with the wrong group often, while others never did."
+      }
+    },
+    {
+      "id": "MAR-01",
+      "headline": "More than a marshmallow",
+      "body": "The marshmallow test is remembered as \"waiting predicts success\", but the 2018 replication with a bigger and more varied sample found the effect much smaller once family background was accounted for.",
+      "why": "Before treating a childhood task as a forecast, check what else differs between the children.",
+      "topic": "psychology",
+      "series": "Self-control and habits",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Tyler W. Watts, Greg J. Duncan & Haonan Quan",
+        "work": "Revisiting the Marshmallow Test",
+        "year": "2018",
+        "locator": "Psychological Science 29(7), 1159–1177"
+      },
+      "source_url": "https://doi.org/10.1177/0956797618761661",
+      "question": {
+        "prompt": "What happened to the link between delay and later achievement after family background was considered?",
+        "answer": "It got much smaller."
+      }
+    },
+    {
+      "id": "MAR-02",
+      "headline": "Look somewhere else",
+      "body": "Children waited longer for a reward in some conditions when it was out of view or their attention was directed elsewhere. How a task is set up can change how hard it is to wait.",
+      "why": "Make a temptation less visible rather than relying only on effort to ignore it.",
+      "topic": "habits",
+      "series": "Self-control and habits",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Walter Mischel, Ebbe B. Ebbesen & Antonette Raskoff Zeiss",
+        "work": "Cognitive and Attentional Mechanisms in Delay of Gratification",
+        "year": "1972",
+        "locator": "Journal of Personality and Social Psychology 21(2), 204–218"
+      },
+      "source_url": "https://doi.org/10.1037/h0032198",
+      "question": {
+        "prompt": "What helped children wait longer in the delay experiments?",
+        "answer": "An out-of-sight reward or a distraction that moved attention away from it."
+      }
+    },
+    {
+      "id": "RAT-01",
+      "headline": "Change the cage",
+      "body": "In Rat Park, the researchers reported lower consumption of a morphine solution in some groups of rats housed together in an enriched enclosure than in rats kept alone. This was an animal study, not a treatment result in humans.",
+      "why": "When a habit is difficult to change, look at the setting as well as the individual.",
+      "topic": "psychology",
+      "series": "Addiction and environment",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Bruce K. Alexander, Robert B. Coambs & Patricia F. Hadaway",
+        "work": "The Effect of Housing and Gender on Morphine Self-Administration in Rats",
+        "year": "1978",
+        "locator": "Psychopharmacology 58, 175–179"
+      },
+      "source_url": "https://doi.org/10.1007/BF00426903",
+      "question": {
+        "prompt": "What did the original Rat Park comparison vary?",
+        "answer": "Whether rats lived alone in standard cages or together in a more stimulating enclosure."
+      }
+    },
+    {
+      "id": "RAT-02",
+      "headline": "Beyond the headline",
+      "body": "A later attempt did not reproduce a clear Rat Park housing effect under its conditions. The original study is a reason to examine environment, not proof that social connection cures human addiction.",
+      "why": "Ask whether a result held up when researchers changed the setting slightly or tried it again.",
+      "topic": "psychology",
+      "series": "Addiction and environment",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "B. F. Petrie",
+        "work": "Environment Is Not the Most Important Variable in Determining Oral Morphine Consumption in Wistar Rats",
+        "year": "1996",
+        "locator": "Psychological Reports 78(2), 391–400"
+      },
+      "source_url": "https://doi.org/10.2466/pr0.1996.78.2.391",
+      "question": {
+        "prompt": "What does Rat Park not show?",
+        "answer": "That social connection is a cure for human addiction."
+      }
+    },
+    {
+      "id": "BYS-01",
+      "headline": "Recheck the story",
+      "body": "The familiar story that 38 people watched Kitty Genovese's murder and did nothing was not supported by the available records. It should not be treated as evidence for the effect.",
+      "why": "A compelling story can still be wrong: check the original evidence before trusting the number in the headline.",
+      "topic": "social",
+      "series": "Why nobody helps",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Rachel Manning, Mark Levine & Alan Collins",
+        "work": "The Kitty Genovese Murder and the Social Psychology of Helping",
+        "year": "2007",
+        "locator": "American Psychologist 62(6), 555–562"
+      },
+      "source_url": "https://doi.org/10.1037/0003-066X.62.6.555",
+      "question": {
+        "prompt": "What is wrong with the familiar story of 38 Kitty Genovese witnesses?",
+        "answer": "It does not establish that 38 people saw the attack and chose to do nothing."
+      }
+    },
+    {
+      "id": "BYS-02",
+      "headline": "Name one person",
+      "body": "In a simulated emergency, people were less likely to report it promptly when they believed other listeners were present. The researchers called the proposed mechanism diffusion of responsibility.",
+      "why": "If you need help in a group, give one person a specific task rather than calling to everyone.",
+      "topic": "social",
+      "series": "Why nobody helps",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "John M. Darley & Bibb Latané",
+        "work": "Bystander Intervention in Emergencies: Diffusion of Responsibility",
+        "year": "1968",
+        "locator": "Journal of Personality and Social Psychology 8(4), 377–383"
+      },
+      "source_url": "https://doi.org/10.1037/h0025589",
+      "question": {
+        "prompt": "Why might someone be slower to act when other bystanders are present?",
+        "answer": "They may assume someone else will take responsibility."
+      }
+    },
+    {
+      "id": "HALO-01",
+      "headline": "One good impression",
+      "body": "Thorndike observed that officers' ratings of qualities such as physique, intelligence, leadership and character were unusually closely linked, consistent with an overall impression coloring separate judgments.",
+      "why": "Judge each trait against its own evidence before making a recommendation.",
+      "topic": "psychology",
+      "series": "How we judge people",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Edward L. Thorndike",
+        "work": "A Constant Error in Psychological Ratings",
+        "year": "1920",
+        "locator": "Journal of Applied Psychology 4(1), 25–29"
+      },
+      "source_url": "https://doi.org/10.1037/h0071663",
+      "question": {
+        "prompt": "What happens in a halo effect?",
+        "answer": "Your impression of one trait colors judgments about other traits."
+      }
+    },
+    {
+      "id": "IKEA-02",
+      "headline": "Built it yourself",
+      "body": "Labour turns into love only when the thing gets finished: in the IKEA experiments, people whose creations were taken apart did not overvalue them.",
+      "why": "When you decide how much your own work is worth, compare it with an equivalent thing you did not make.",
+      "topic": "decision-making",
+      "series": "Why effort makes us love things",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Michael I. Norton, Daniel Mochon & Dan Ariely",
+        "work": "The IKEA Effect: When Labor Leads to Love",
+        "year": "2012",
+        "locator": "Journal of Consumer Psychology 22(3), 453–460"
+      },
+      "source_url": "https://doi.org/10.1016/j.jcps.2011.08.002",
+      "question": {
+        "prompt": "In the IKEA-effect experiments, what had to happen before effort reliably raised valuation?",
+        "answer": "People had to complete the work successfully."
+      }
+    },
+    {
+      "id": "PEAK-01",
+      "headline": "The last cold second",
+      "body": "Many participants preferred to repeat a longer cold-water trial that ended with a modest warming rather than a shorter trial ending at the lowest temperature. The finding describes this choice, not all memory.",
+      "why": "A better ending can change how you remember an experience without changing what the rest felt like.",
+      "topic": "decision-making",
+      "series": "Memory and endings",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Daniel Kahneman, Barbara L. Fredrickson, Charles A. Schreiber & Donald A. Redelmeier",
+        "work": "When More Pain Is Preferred to Less: Adding a Better End",
+        "year": "1993",
+        "locator": "Psychological Science 4(6), 401–405"
+      },
+      "source_url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+      "question": {
+        "prompt": "Why did many participants choose the longer cold-water trial to repeat?",
+        "answer": "It ended slightly warmer and felt less painful at the end."
+      }
+    },
+    {
+      "id": "PEAK-02",
+      "headline": "End with care",
+      "body": "How something ends can change how you remember it. A cold-water experiment found that a less painful ending made many people prefer to repeat the longer trial. It does not show that everything else stops mattering.",
+      "why": "Make the end of a difficult meeting clear and calm instead of letting it peter out.",
+      "topic": "decision-making",
+      "series": "Memory and endings",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Daniel Kahneman, Barbara L. Fredrickson, Charles A. Schreiber & Donald A. Redelmeier",
+        "work": "When More Pain Is Preferred to Less: Adding a Better End",
+        "year": "1993",
+        "locator": "Psychological Science 4(6), 401–405"
+      },
+      "source_url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x",
+      "question": {
+        "prompt": "Which part of an experience can disproportionately shape how you remember it?",
+        "answer": "Its ending; intense moments can matter too."
+      }
+    },
+    {
+      "id": "HED-01",
+      "headline": "After the first jolt",
+      "body": "In a small comparison, lottery winners were not clearly happier than controls; people with disabling injuries were less happy than controls. It was not a longitudinal study of a complete return to baseline.",
+      "why": "Avoid assuming one major event will determine how you feel forever.",
+      "topic": "psychology",
+      "series": "The treadmill of wanting",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Philip Brickman, Dan Coates & Ronnie Janoff-Bulman",
+        "work": "Lottery Winners and Accident Victims: Is Happiness Relative?",
+        "year": "1978",
+        "locator": "Journal of Personality and Social Psychology 36(8), 917–927"
+      },
+      "source_url": "https://doi.org/10.1037/0022-3514.36.8.917",
+      "question": {
+        "prompt": "Did the lottery study follow the same people back to their original happiness levels?",
+        "answer": "No. It compared groups and did not measure everyone's happiness before the event."
+      }
+    },
+    {
+      "id": "POC-01",
+      "headline": "The cost of choice",
+      "body": "Barry Schwartz argued that in some situations, more choice can make deciding harder and leave people less satisfied. More options do not always have this effect.",
+      "why": "If browsing has stopped helping, narrow the options to the ones that meet your real needs.",
+      "topic": "decision-making",
+      "series": "Too much choice",
+      "type": "book",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Barry Schwartz",
+        "work": "The Paradox of Choice: Why More Is Less",
+        "year": "2004",
+        "locator": "Ecco"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Paradox_of_choice",
+      "question": {
+        "prompt": "Why can more options make a decision harder?",
+        "answer": "They create more comparisons and more alternatives to second-guess."
+      }
+    },
+    {
+      "id": "POC-02",
+      "headline": "The smaller display",
+      "body": "In the jam experiment discussed by Schwartz, a large display attracted more attention, but a smaller display led to more purchases. It tested what people did, not whether all larger selections feel worse.",
+      "why": "When presenting options, make comparison easy before adding more variety.",
+      "topic": "decision-making",
+      "series": "Too much choice",
+      "type": "book",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Sheena S. Iyengar & Mark R. Lepper; discussed by Barry Schwartz",
+        "work": "When Choice Is Demotivating: Can One Desire Too Much of a Good Thing?",
+        "year": "2000",
+        "locator": "Journal of Personality and Social Psychology 79(6), 995–1006"
+      },
+      "source_url": "https://doi.org/10.1037/0022-3514.79.6.995",
+      "question": {
+        "prompt": "Which jam display generated more purchases in the field experiment?",
+        "answer": "The smaller display, although the larger one attracted more attention."
+      }
+    },
+    {
+      "id": "DK-01",
+      "headline": "Confidence needs feedback",
+      "body": "In tasks involving humor, grammar and reasoning, lower scorers often overestimated their standing, and many higher scorers underrated their relative performance. The results do not show that all beginners are overconfident.",
+      "why": "Check a sample of your work against an objective standard rather than trusting how capable you feel.",
+      "topic": "learning",
+      "series": "Knowing yourself",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Justin Kruger & David Dunning",
+        "work": "Unskilled and Unaware of It",
+        "year": "1999",
+        "locator": "Journal of Personality and Social Psychology 77(6), 1121–1134"
+      },
+      "source_url": "https://doi.org/10.1037/0022-3514.77.6.1121",
+      "question": {
+        "prompt": "What did low scorers tend to get wrong?",
+        "answer": "They overestimated how well they did relative to others."
+      }
+    },
+    {
+      "id": "PYG-01",
+      "headline": "Expectations in class",
+      "body": "Rosenthal and Jacobson told teachers that randomly selected students were likely to show growth and reported larger gains for some of them. The reported effect was not uniform across grades.",
+      "why": "Check whether your expectations change who gets your time, attention and feedback.",
+      "topic": "social",
+      "series": "Expectation and performance",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Robert Rosenthal & Lenore Jacobson",
+        "work": "Pygmalion in the Classroom",
+        "year": "1968",
+        "locator": "Holt, Rinehart and Winston"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Pygmalion_effect",
+      "question": {
+        "prompt": "How were the children labeled likely to bloom selected?",
+        "answer": "At random, not because a test showed unusual potential."
+      }
+    },
+    {
+      "id": "LH-01",
+      "headline": "Expecting no control",
+      "body": "Dogs previously exposed to inescapable shocks often failed to escape later when escape was possible. The study was in animals and its mechanism was revised by the authors decades later.",
+      "why": "When you feel stuck, test one small action to see whether the situation still behaves the way you expect.",
+      "topic": "psychology",
+      "series": "Why people give up",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Martin E. P. Seligman & Steven F. Maier",
+        "work": "Failure to Escape Traumatic Shock",
+        "year": "1967",
+        "locator": "Journal of Experimental Psychology 74(1), 1–9"
+      },
+      "source_url": "https://doi.org/10.1037/h0024514",
+      "question": {
+        "prompt": "What earlier experience interfered with later escape in the original experiments?",
+        "answer": "Exposure to shocks the dogs could not control."
+      }
+    },
+    {
+      "id": "LH-02",
+      "headline": "Learning you have control",
+      "body": "Maier and Seligman revisited their theory: in the animal model, prolonged aversive stimulation can produce passivity without first learning helplessness, while learning control can counter that response.",
+      "why": "Look for small actions with observable effects, so you can tell where you actually have control.",
+      "topic": "psychology",
+      "series": "Why people give up",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Steven F. Maier & Martin E. P. Seligman",
+        "work": "Learned Helplessness at Fifty: Insights from Neuroscience",
+        "year": "2016",
+        "locator": "Psychological Review 123(4), 349–367"
+      },
+      "source_url": "https://doi.org/10.1037/rev0000033",
+      "question": {
+        "prompt": "In the revised theory, what is learned?",
+        "answer": "That an action can control an outcome."
+      }
+    },
+    {
+      "id": "CD-01",
+      "headline": "A dollar of doubt",
+      "body": "Participants were paid $1 or $20 to tell another person that dull tasks were enjoyable. Those paid $1 later rated the tasks more favorably than those paid $20.",
+      "why": "When you explain a choice, ask if the explanation helps you avoid admitting that you acted against your beliefs.",
+      "topic": "psychology",
+      "series": "Self-justification",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Leon Festinger & James M. Carlsmith",
+        "work": "Cognitive Consequences of Forced Compliance",
+        "year": "1959",
+        "locator": "Journal of Abnormal and Social Psychology 58(2), 203–210"
+      },
+      "source_url": "https://doi.org/10.1037/h0041593",
+      "question": {
+        "prompt": "Which group rated the boring tasks more favorably afterward?",
+        "answer": "The participants paid $1 to describe the tasks as enjoyable."
+      }
+    },
+    {
+      "id": "SPOT-01",
+      "headline": "The shirt nobody saw",
+      "body": "Students wearing an embarrassing shirt estimated that nearly half of the people in the room noticed it. The actual proportion was much lower.",
+      "why": "An awkward moment may be much more memorable to you than to the people around you.",
+      "topic": "social",
+      "series": "Social fear",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Thomas Gilovich, Victoria Husted Medvec & Kenneth Savitsky",
+        "work": "The Spotlight Effect in Social Judgment",
+        "year": "2000",
+        "locator": "Journal of Personality and Social Psychology 78(2), 211–222"
+      },
+      "source_url": "https://doi.org/10.1037/0022-3514.78.2.211",
+      "question": {
+        "prompt": "What did the embarrassed shirt wearers overestimate?",
+        "answer": "How many other people noticed the shirt."
+      }
+    },
+    {
+      "id": "PLAN-01",
+      "headline": "Check past timelines",
+      "body": "People commonly predict a shorter completion time than they actually need, even when comparable past tasks ran late. They care more about how the new plan should go than how earlier ones actually went.",
+      "why": "Before you promise a date, look at how long comparable tasks actually took.",
+      "topic": "decision-making",
+      "series": "Why plans fail",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Roger Buehler, Dale Griffin & Michael Ross",
+        "work": "Exploring the Planning Fallacy: Why People Underestimate Their Task Completion Times",
+        "year": "1994",
+        "locator": "Journal of Personality and Social Psychology 67(3), 366–381"
+      },
+      "source_url": "https://doi.org/10.1037/0022-3514.67.3.366",
+      "question": {
+        "prompt": "What information do people often underuse when forecasting how long a task will take?",
+        "answer": "Their own actual completion times for similar tasks."
+      }
+    },
+    {
+      "id": "SUNK-01",
+      "headline": "Already spent",
+      "body": "In a field study of theater subscriptions, buyers who paid full price attended more plays in the first half of the season than people given discounted tickets. A sunk cost can pull attention toward getting your money's worth even when it cannot be recovered.",
+      "why": "Ask what you would choose now if you could not change what you already spent.",
+      "topic": "decision-making",
+      "series": "Quitting well",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Hal R. Arkes & Catherine Blumer",
+        "work": "The Psychology of Sunk Cost",
+        "year": "1985",
+        "locator": "Organizational Behavior and Human Decision Processes 35(1), 124–140"
+      },
+      "source_url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+      "question": {
+        "prompt": "What should matter when you decide whether to keep going?",
+        "answer": "The future costs and benefits, not the investment you cannot recover."
+      }
+    },
+    {
+      "id": "DEF-01",
+      "headline": "The default setting",
+      "body": "Organ donation consent was higher under opt-out defaults in Johnson and Goldstein's comparisons. A default is one influence on recorded consent; that is not the same as saying it alone controls donation rates.",
+      "why": "Read a preselected option as someone else's starting point, not as your own decision.",
+      "topic": "decision-making",
+      "series": "Design and choice",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Eric J. Johnson & Daniel Goldstein",
+        "work": "Do Defaults Save Lives?",
+        "year": "2003",
+        "locator": "Science 302(5649), 1338–1339"
+      },
+      "source_url": "https://doi.org/10.1126/science.1091721",
+      "question": {
+        "prompt": "How do opt-in and opt-out rules differ?",
+        "answer": "Opt-in requires an action to register; opt-out requires an action not to be treated as a donor."
+      }
+    },
+    {
+      "id": "MERE-01",
+      "headline": "Familiar feels better",
+      "body": "Zajonc found that repeating exposure to otherwise unfamiliar stimuli could make people rate them more favorably. Familiarity is not proof that the stimulus improved.",
+      "why": "When you prefer the familiar option, ask what else makes it better.",
+      "topic": "psychology",
+      "series": "Familiarity",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Robert B. Zajonc",
+        "work": "Attitudinal Effects of Mere Exposure",
+        "year": "1968",
+        "locator": "Journal of Personality and Social Psychology 9(2 Pt 2), 1–27"
+      },
+      "source_url": "https://doi.org/10.1037/h0025848",
+      "question": {
+        "prompt": "What can happen after repeated exposure to a neutral stimulus?",
+        "answer": "It can become more liked, even without a new reason to like it."
+      }
+    },
+    {
+      "id": "FLOW-01",
+      "headline": "Match the challenge",
+      "body": "In Csikszentmihalyi's account of flow, sustained absorption is more likely when a meaningful challenge is matched by adequate skill. A task that is far too easy or too hard tends to feel different.",
+      "why": "If you are bored, add a challenge; if you are overwhelmed, make the next step smaller.",
+      "topic": "learning",
+      "series": "Doing your best work",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Mihaly Csikszentmihalyi",
+        "work": "Flow: The Psychology of Optimal Experience",
+        "year": "1990",
+        "locator": "Harper & Row"
+      },
+      "source_url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
+      "question": {
+        "prompt": "What balance makes flow more likely?",
+        "answer": "A demanding task with a challenge roughly matched to your skills."
+      }
+    },
+    {
+      "id": "TEST-01",
+      "headline": "Recall before rereading",
+      "body": "Testing yourself beats re-reading: retrieval practice gave better long-term retention than spending the same time studying again.",
+      "why": "Close your notes and explain a key idea before looking at it again.",
+      "topic": "learning",
+      "series": "Learning how to learn",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Henry L. Roediger III & Jeffrey D. Karpicke",
+        "work": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+        "year": "2006",
+        "locator": "Psychological Science 17(3), 249–255"
+      },
+      "source_url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "question": {
+        "prompt": "Which helped more on the delayed memory test?",
+        "answer": "Trying to retrieve what you learned rather than only studying it again."
+      }
+    },
+    {
+      "id": "EGO-01",
+      "headline": "Willpower is not fuel",
+      "body": "A 23-lab replication did not find clear evidence for ego depletion using its protocol. A later 36-lab test found an effect much smaller than earlier literature suggested. These tests weakened the simple claim that exerting self-control reliably drains a common resource.",
+      "why": "Do not use one metaphor about willpower to explain every time you feel tired or distracted.",
+      "topic": "psychology",
+      "series": "Myths worth breaking",
+      "type": "study",
+      "rights": "paraphrase-only",
+      "citation": {
+        "author": "Martin S. Hagger et al.; Kathleen D. Vohs et al.",
+        "work": "A Multilab Preregistered Replication of the Ego-Depletion Effect; A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect",
+        "year": "2016; 2021",
+        "locator": "Perspectives on Psychological Science 11(4), 546–573; Psychological Science 32(10), 1566–1581"
+      },
+      "source_url": "https://doi.org/10.1177/1745691616652873",
+      "question": {
+        "prompt": "What did multi-lab tests do to the original ego-depletion claim?",
+        "answer": "They weakened confidence that the effect was large and reliable."
+      }
+    },
+    {
+      "id": "q06",
+      "headline": "The insult",
+      "body": "It is not the person who gives abuse or blows who affronts you, he says, but the view you take of them. He advises buying time before reacting, so the first impression does not decide.",
+      "why": "If the sting is your judgment, it is also something you can examine instead of obeying.",
+      "question": {
+        "prompt": "Someone insults you and you feel stung. Where did the sting come from?",
+        "options": [
+          "Their words, which were designed to hurt",
+          "Your own opinion that the words were an insult",
+          "The people who heard it",
+          "Your mood that day"
+        ],
+        "correct": 1,
+        "answer": "Your own opinion that the words were an insult",
+        "explanation": "It is not the person who gives abuse or blows who affronts you, he says, but the view you take of them. He advises buying time before reacting, so the first impression does not decide."
+      },
+      "topic": "stoicism",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Remember that it is not he who gives abuse or blows, who affronts, but the view we take of these things as insulting.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "translator": "Thomas Wentworth Higginson",
+        "year": "1865",
+        "locator": "§20"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q07",
+      "headline": "Measure of the foot",
+      "body": "Stop at the fit and you keep the measure. Go past it and you are carried forward as down a precipice: the shoe gets gilded, then purple, then studded with jewels.",
+      "why": "Enough is a size, not a number. Past the fit, each addition costs more than it gives.",
+      "question": {
+        "prompt": "Epictetus says the body is the measure of its possessions the way a foot is the measure of what?",
+        "options": [
+          "A road",
+          "A shoe",
+          "A house",
+          "A step"
+        ],
+        "correct": 1,
+        "answer": "A shoe",
+        "explanation": "Stop at the fit and you keep the measure. Go past it and you are carried forward as down a precipice: the shoe gets gilded, then purple, then studded with jewels."
+      },
+      "topic": "stoicism",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "The body is to everyone the proper measure of its possessions, as the foot is of the shoe.",
+      "citation": {
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "translator": "Thomas Wentworth Higginson",
+        "year": "1865",
+        "locator": "§39"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q10",
+      "headline": "Retreat",
+      "body": "People seek retreats in the country, at the sea, in the mountains. But it is in your power, whenever you choose, to retire into yourself and be at rest.",
+      "why": "The quiet you are travelling to find is available before you book anything.",
+      "question": {
+        "prompt": "Marcus Aurelius says you do not need a country house or a seashore to find quiet. Where is the retreat?",
+        "options": [
+          "In sleep",
+          "In your own soul",
+          "In other people's company",
+          "In a change of city"
+        ],
+        "correct": 1,
+        "answer": "In your own soul",
+        "explanation": "People seek retreats in the country, at the sea, in the mountains. But it is in your power, whenever you choose, to retire into yourself and be at rest."
+      },
+      "topic": "stoicism",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "At what time soever thou wilt, it is in thy power to retire into thyself, and to be at rest, and free from all businesses.",
+      "citation": {
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "translator": "Meric Casaubon",
+        "year": "1634",
+        "locator": "Book IV, §3"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q11",
+      "headline": "Our dinner",
+      "body": "We do not appeal to their humanity, he says, but to their self-love. We never speak to them of our own necessities, only of their advantages.",
+      "why": "Understanding that people act from their own interest makes you better at asking, and less disappointed when kindness does not arrive.",
+      "question": {
+        "prompt": "Adam Smith asks where the butcher, the brewer and the baker's goods actually come from. What does he answer?",
+        "options": [
+          "From their kindness toward you",
+          "From their regard to their own interest",
+          "From the town's rules",
+          "From their fear of going hungry"
+        ],
+        "correct": 1,
+        "answer": "From their regard to their own interest",
+        "explanation": "We do not appeal to their humanity, he says, but to their self-love. We never speak to them of our own necessities, only of their advantages."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book I, Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q12",
+      "headline": "The dog",
+      "body": "Animals cannot say \"this is mine, that is yours; I will give this for that.\" Trade by agreement is a human habit, and it is why specialisation can grow.",
+      "why": "Every trade you make rests on an agreement both sides expect to keep. That expectation is the infrastructure.",
+      "question": {
+        "prompt": "Smith points out that nobody has ever seen a dog do one thing with another dog. What is it?",
+        "options": [
+          "Share a meal",
+          "Make a fair and deliberate exchange of one bone for another",
+          "Defend a weaker dog",
+          "Lead a group"
+        ],
+        "correct": 1,
+        "answer": "Make a fair and deliberate exchange of one bone for another",
+        "explanation": "Animals cannot say \"this is mine, that is yours; I will give this for that.\" Trade by agreement is a human habit, and it is why specialisation can grow."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Nobody ever saw a dog make a fair and deliberate exchange of one bone for another with another dog.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book I, Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q13",
+      "headline": "Real price",
+      "body": "Labour is the real measure of exchangeable value. Money is the nominal price; the toil and trouble is what the thing actually costs you.",
+      "why": "A cheap purchase paid for with a week of your life is not cheap. Count the trouble, not only the number.",
+      "question": {
+        "prompt": "What is the real price of everything, for the person who wants to acquire it?",
+        "options": [
+          "Its weight in silver",
+          "The toil and trouble of acquiring it",
+          "What the market will pay that day",
+          "What the seller paid for it"
+        ],
+        "correct": 1,
+        "answer": "The toil and trouble of acquiring it",
+        "explanation": "Labour is the real measure of exchangeable value. Money is the nominal price; the toil and trouble is what the thing actually costs you."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "The real price of every thing, what every thing really costs to the man who wants to acquire it, is the toil and trouble of acquiring it.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book I, Chapter V"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q14",
+      "headline": "Cause of capital",
+      "body": "Industry provides what saving accumulates, but if saving did not store it up, capital would never be greater. Parsimony is the immediate cause.",
+      "why": "Income decides how much you can save; saving decides whether anything accumulates at all.",
+      "question": {
+        "prompt": "Smith says capital grows because of one of these above all. Which?",
+        "options": [
+          "Industry",
+          "Parsimony, or saving",
+          "Lucky trade",
+          "Higher prices"
+        ],
+        "correct": 1,
+        "answer": "Parsimony, or saving",
+        "explanation": "Industry provides what saving accumulates, but if saving did not store it up, capital would never be greater. Parsimony is the immediate cause."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Parsimony, and not industry, is the immediate cause of the increase of capital.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book II, Chapter III"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q15",
+      "headline": "Invisible hand",
+      "body": "He intends only his own gain, and is led to promote an end he did not intend. Smith adds that society is not always the worse for it.",
+      "why": "Good outcomes often come from ordinary self-interest plus rules, not from anyone's master plan.",
+      "question": {
+        "prompt": "In Smith's famous passage, the merchant who prefers domestic industry is led by an invisible hand to do what?",
+        "options": [
+          "Maximise his own profit only",
+          "Promote an end that was no part of his intention",
+          "Follow the government's plan",
+          "Reduce prices for everyone deliberately"
+        ],
+        "correct": 1,
+        "answer": "Promote an end that was no part of his intention",
+        "explanation": "He intends only his own gain, and is led to promote an end he did not intend. Smith adds that society is not always the worse for it."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "led by an invisible hand to promote an end which was no part of his intention.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book IV, Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q16",
+      "headline": "Sole end",
+      "body": "The interest of the producer matters only so far as it serves the consumer. Smith calls the maxim self-evident.",
+      "why": "If a business forgets who the output is for, it eventually meets a market that remembers.",
+      "question": {
+        "prompt": "For Adam Smith, what is the sole end and purpose of all production?",
+        "options": [
+          "Employment",
+          "Profit",
+          "Consumption",
+          "Growth"
+        ],
+        "correct": 2,
+        "answer": "Consumption",
+        "explanation": "The interest of the producer matters only so far as it serves the consumer. Smith calls the maxim self-evident."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Consumption is the sole end and purpose of all production; and the interest of the producer ought to be attended to, only so far as it may be necessary for promoting that of the consumer.",
+      "citation": {
+        "author": "Adam Smith",
+        "work": "The Wealth of Nations",
+        "translator": "",
+        "year": "1776",
+        "locator": "Book IV, Chapter VIII"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q17",
+      "headline": "Small leak",
+      "body": "Many a little makes a mickle. A small leak will sink a great ship. The small recurring cost, not the one big purchase, is what drains people.",
+      "why": "Add up your smallest recurring charges. That is usually where the money went.",
+      "question": {
+        "prompt": "Poor Richard warns about one kind of expense in particular. Which?",
+        "options": [
+          "Rent",
+          "Little expenses",
+          "Taxes",
+          "Gifts"
+        ],
+        "correct": 1,
+        "answer": "Little expenses",
+        "explanation": "Many a little makes a mickle. A small leak will sink a great ship. The small recurring cost, not the one big purchase, is what drains people."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Beware of little expences; \"A small leak will sink a great ship,\" as Poor Richard says;",
+      "citation": {
+        "author": "Benjamin Franklin",
+        "work": "The Way to Wealth",
+        "translator": "",
+        "year": "1758",
+        "locator": "Poor Richard Improved"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/43855/pg43855.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q18",
+      "headline": "Like fire",
+      "body": "When interest piles up against you, money mastering you keeps you down. Let money work for you and you have the most patient servant there is.",
+      "why": "Debt is money with the relationship reversed. The same force that builds an asset can quietly own you.",
+      "question": {
+        "prompt": "Barnum compares money to fire. Why?",
+        "options": [
+          "It spreads quickly between people",
+          "It is an excellent servant but a terrible master",
+          "It warms only those who hold it",
+          "It destroys everything it touches"
+        ],
+        "correct": 1,
+        "answer": "It is an excellent servant but a terrible master",
+        "explanation": "When interest piles up against you, money mastering you keeps you down. Let money work for you and you have the most patient servant there is."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Money is in some respects like fire; it is a very excellent servant but a terrible master.",
+      "citation": {
+        "author": "P. T. Barnum",
+        "work": "The Art of Money Getting",
+        "translator": "",
+        "year": "1880",
+        "locator": "Avoid Debt"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/8581/pg8581.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/8581/pg8581.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q19",
+      "headline": "In herds",
+      "body": "The crowd goes mad together and recovers singly. That gap between the two speeds is where most of the money is lost.",
+      "why": "If your reason arrives one by one while the crowd moves as a herd, you will usually be late in both directions.",
+      "question": {
+        "prompt": "Mackay, writing about crowds and manias, says people go mad in herds and then recover how?",
+        "options": [
+          "All at once",
+          "Slowly, one by one",
+          "By government action",
+          "They never recover"
+        ],
+        "correct": 1,
+        "answer": "Slowly, one by one",
+        "explanation": "The crowd goes mad together and recovers singly. That gap between the two speeds is where most of the money is lost."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Men, it has been well said, think in herds; it will be seen that they go mad in herds, while they only recover their senses slowly, and one by one.",
+      "citation": {
+        "author": "Charles Mackay",
+        "work": "Extraordinary Popular Delusions",
+        "translator": "",
+        "year": "1841",
+        "locator": "Preface"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/24518/pg24518.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/24518/pg24518.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q20",
+      "headline": "Golden bait",
+      "body": "Many grew suddenly rich, and a golden bait hung temptingly before the people. Everyone assumed the passion for tulips would last forever.",
+      "why": "A rising price is evidence of a crowd, not of value. The bait is the rise itself.",
+      "question": {
+        "prompt": "In Mackay's account of the tulip mania, what did the first big price rises do to ordinary people?",
+        "options": [
+          "Made them cautious",
+          "Drew them in, one after another",
+          "Made them sell their homes",
+          "Changed nothing"
+        ],
+        "correct": 1,
+        "answer": "Drew them in, one after another",
+        "explanation": "Many grew suddenly rich, and a golden bait hung temptingly before the people. Everyone assumed the passion for tulips would last forever."
+      },
+      "topic": "money",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "A golden bait hung temptingly out before the people, and one after the other, they rushed to the tulip-marts, like flies around a honey-pot.",
+      "citation": {
+        "author": "Charles Mackay",
+        "work": "Extraordinary Popular Delusions",
+        "translator": "",
+        "year": "1841",
+        "locator": "The Tulipomania"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/24518/pg24518.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/24518/pg24518.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q21",
+      "headline": "Only his side",
+      "body": "Their reasons may be good and unrefuted. But if they cannot state the reasons on the other side, they have no ground to prefer their own view.",
+      "why": "Being able to argue the other side well is the cheapest test of whether you actually understand the question.",
+      "question": {
+        "prompt": "Mill says a person who knows only his own side of a case knows what?",
+        "options": [
+          "Everything that matters",
+          "Little of it",
+          "Enough to decide",
+          "More than most"
+        ],
+        "correct": 1,
+        "answer": "Little of it",
+        "explanation": "Their reasons may be good and unrefuted. But if they cannot state the reasons on the other side, they have no ground to prefer their own view."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "He who knows only his own side of the case, knows little of that.",
+      "citation": {
+        "author": "John Stuart Mill",
+        "work": "On Liberty",
+        "translator": "",
+        "year": "1859",
+        "locator": "Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q22",
+      "headline": "Settled opinions",
+      "body": "Once a question stops feeling open, we stop examining it. Mill calls it the deep slumber of a decided opinion.",
+      "why": "Your firmest beliefs are the ones you have not inspected in years. Those deserve the audit.",
+      "question": {
+        "prompt": "Mill names a tendency of mankind as the cause of half our errors. What is it?",
+        "options": [
+          "Changing our minds too often",
+          "Leaving off thinking about a thing once it is no longer doubtful",
+          "Trusting experts",
+          "Refusing to read"
+        ],
+        "correct": 1,
+        "answer": "Leaving off thinking about a thing once it is no longer doubtful",
+        "explanation": "Once a question stops feeling open, we stop examining it. Mill calls it the deep slumber of a decided opinion."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "The fatal tendency of mankind to leave off thinking about a thing when it is no longer doubtful, is the cause of half their errors.",
+      "citation": {
+        "author": "John Stuart Mill",
+        "work": "On Liberty",
+        "translator": "",
+        "year": "1859",
+        "locator": "Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q23",
+      "headline": "Not infallible",
+      "body": "If they are certain it is false, they assume their certainty is the same as proof. Mill points out that certainty is a feeling, not evidence.",
+      "why": "Certainty is the one thing you can feel without having any. Ask what would change your mind.",
+      "question": {
+        "prompt": "Mill says those who want to suppress an opinion deny its truth. What does he add?",
+        "options": [
+          "And they are usually right",
+          "But they are not infallible",
+          "But the majority agrees with them",
+          "And the law settles it"
+        ],
+        "correct": 1,
+        "answer": "But they are not infallible",
+        "explanation": "If they are certain it is false, they assume their certainty is the same as proof. Mill points out that certainty is a feeling, not evidence."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Those who desire to suppress it, of course deny its truth; but they are not infallible.",
+      "citation": {
+        "author": "John Stuart Mill",
+        "work": "On Liberty",
+        "translator": "",
+        "year": "1859",
+        "locator": "Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q24",
+      "headline": "Silencing",
+      "body": "If the opinion is right, we lose the chance to exchange error for truth. If it is wrong, we lose the clearer view of truth that comes from meeting it.",
+      "why": "A view you have never had to defend is a view you hold by accident.",
+      "question": {
+        "prompt": "For Mill, the peculiar evil of silencing an opinion is that it robs whom?",
+        "options": [
+          "Only the person who holds it",
+          "The human race, including people not yet born",
+          "The government",
+          "The speaker's opponents"
+        ],
+        "correct": 1,
+        "answer": "The human race, including people not yet born",
+        "explanation": "If the opinion is right, we lose the chance to exchange error for truth. If it is wrong, we lose the clearer view of truth that comes from meeting it."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "But the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation",
+      "citation": {
+        "author": "John Stuart Mill",
+        "work": "On Liberty",
+        "translator": "",
+        "year": "1859",
+        "locator": "Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q25",
+      "headline": "Collision",
+      "body": "Truth, to stay alive in the mind, has to be argued against something. Unchallenged, it turns into a phrase people repeat without meaning.",
+      "why": "Keep one honest objection to your own view in view. It is what keeps the view sharp.",
+      "question": {
+        "prompt": "Mill says that when a received opinion is wrong, we lose something almost as valuable as truth. What?",
+        "options": [
+          "A comfortable feeling",
+          "The clearer perception of truth produced by its collision with error",
+          "The support of the majority",
+          "A simpler rule to follow"
+        ],
+        "correct": 1,
+        "answer": "The clearer perception of truth produced by its collision with error",
+        "explanation": "Truth, to stay alive in the mind, has to be argued against something. Unchallenged, it turns into a phrase people repeat without meaning."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "If the opinion is right, they are deprived of the opportunity of exchanging error for truth: if wrong, they lose, what is almost as great a benefit, the clearer perception and livelier impression of truth, produced by its collision with error.",
+      "citation": {
+        "author": "John Stuart Mill",
+        "work": "On Liberty",
+        "translator": "",
+        "year": "1859",
+        "locator": "Chapter II"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/34901/pg34901.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q26",
+      "headline": "Jesting Pilate",
+      "body": "The joke, for Bacon, is the habit of raising a big question and then walking away. Asking \"what is truth?\" can be a way of never having to look.",
+      "why": "A question asked with a shrug is often a decision not to decide.",
+      "question": {
+        "prompt": "Bacon opens his essay on truth with Pilate's question and adds one detail. What did Pilate do?",
+        "options": [
+          "Answered it himself",
+          "Would not stay for an answer",
+          "Wrote it down",
+          "Asked the crowd"
+        ],
+        "correct": 1,
+        "answer": "Would not stay for an answer",
+        "explanation": "The joke, for Bacon, is the habit of raising a big question and then walking away. Asking \"what is truth?\" can be a way of never having to look."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "WHAT is truth? said jesting Pilate, and would not stay for an answer.",
+      "citation": {
+        "author": "Francis Bacon",
+        "work": "Essays",
+        "translator": "",
+        "year": "1597–1625",
+        "locator": "Of Truth"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q27",
+      "headline": "According to inclination",
+      "body": "Thoughts follow inclination, speech follows learning and borrowed opinions, deeds follow habit. That gap is why people can reason well and still act badly.",
+      "why": "Check whether your conclusion was reached before your reasons were.",
+      "question": {
+        "prompt": "Bacon says our thoughts follow one thing, our talk another, and our deeds a third. What do our thoughts follow?",
+        "options": [
+          "Our learning",
+          "Our inclination",
+          "Our company",
+          "Our income"
+        ],
+        "correct": 1,
+        "answer": "Our inclination",
+        "explanation": "Thoughts follow inclination, speech follows learning and borrowed opinions, deeds follow habit. That gap is why people can reason well and still act badly."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "MEN'S thoughts, are much according to their inclination; their discourse and speeches, according to their learning and infused opinions; but their deeds, are after as they have been accustomed.",
+      "citation": {
+        "author": "Francis Bacon",
+        "work": "Essays",
+        "translator": "",
+        "year": "1597–1625",
+        "locator": "Of Custom and Education"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q28",
+      "headline": "Magistrate",
+      "body": "Custom rules life more than argument does, which is why he says to acquire good customs early, while the habit is still cheap to set.",
+      "why": "You do not rise to your intentions; you fall to your defaults.",
+      "question": {
+        "prompt": "Bacon calls custom the principal magistrate of what?",
+        "options": [
+          "The court",
+          "Man's life",
+          "The state",
+          "The market"
+        ],
+        "correct": 1,
+        "answer": "Man's life",
+        "explanation": "Custom rules life more than argument does, which is why he says to acquire good customs early, while the habit is still cheap to set."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "Therefore, since custom is the principal magistrate of man's life, let men by all means endeavor, to obtain good customs.",
+      "citation": {
+        "author": "Francis Bacon",
+        "work": "Essays",
+        "translator": "",
+        "year": "1597–1625",
+        "locator": "Of Custom and Education"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q29",
+      "headline": "Extension",
+      "body": "Give their statement the widest possible sense and yours the narrowest. The exaggerated version is easy to knock down, and the audience rarely notices the swap.",
+      "why": "If someone answers a stronger claim than you made, they are arguing with a version of you they built.",
+      "question": {
+        "prompt": "Schopenhauer's first stratagem in an argument is to do what with your opponent's claim?",
+        "options": [
+          "Repeat it back word for word",
+          "Carry it beyond its natural limits, so it is easier to attack",
+          "Ask them to prove it",
+          "Concede it immediately"
+        ],
+        "correct": 1,
+        "answer": "Carry it beyond its natural limits, so it is easier to attack",
+        "explanation": "Give their statement the widest possible sense and yours the narrowest. The exaggerated version is easy to knock down, and the audience rarely notices the swap."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "This consists in carrying your opponent's proposition beyond its natural limits; in giving it as general a signification and as wide a sense as possible, so as to exaggerate it",
+      "citation": {
+        "author": "Arthur Schopenhauer",
+        "work": "The Art of Controversy",
+        "translator": "T. Bailey Saunders",
+        "year": "1896",
+        "locator": "Stratagems, I"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/10731/pg10731.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/10731/pg10731.txt",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "q30",
+      "headline": "Victory",
+      "body": "He is describing dishonest argument, not recommending it: the skill exists so you can recognise the tricks when they are used on you.",
+      "why": "Ask whether the person arguing wants to be right or wants to find out. The two run on different engines.",
+      "question": {
+        "prompt": "Schopenhauer says dialectic, as practised, must take one of these as its aim. Which?",
+        "options": [
+          "Objective truth",
+          "Victory in the dispute",
+          "Mutual understanding",
+          "The audience's entertainment"
+        ],
+        "correct": 1,
+        "answer": "Victory in the dispute",
+        "explanation": "He is describing dishonest argument, not recommending it: the skill exists so you can recognise the tricks when they are used on you."
+      },
+      "topic": "logic",
+      "rights": "public-domain",
+      "type": "book",
+      "quote": "It is for this very reason that Dialectic must admittedly take victory, and not objective truth, for its aim and purpose.",
+      "citation": {
+        "author": "Arthur Schopenhauer",
+        "work": "The Art of Controversy",
+        "translator": "T. Bailey Saunders",
+        "year": "1896",
+        "locator": "Preliminary: Logic and Dialectic"
+      },
+      "source_url": "https://www.gutenberg.org/cache/epub/10731/pg10731.txt",
+      "verified": {
+        "against": "https://www.gutenberg.org/cache/epub/10731/pg10731.txt",
+        "date": "2026-12-22"
+      }
+    }
+  ]
+}

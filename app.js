@@ -1,693 +1,211 @@
-/* Nia — one question a day. Vanilla SPA, no build step. */
-(function () {
+/* Lemma, one idea a day. Static shell, data-driven cards, no build step. */
+(() => {
   'use strict';
-
-  var Q = window.NIA_QUESTIONS || [];
-  var I18N = window.NIA_I18N || {};
-  var LANGS = window.NIA_LANGS || [];
-  var KEY = 'nia.state.v1';
-  var WEEK_GAPS = [1, 3, 7];
-
-  /* ---------------- dates ---------------- */
-  function fmt(d) {
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-  function parse(k) {
-    var p = k.split('-').map(Number);
-    return new Date(p[0], p[1] - 1, p[2]);
-  }
-  function addDays(d, n) {
-    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    x.setDate(x.getDate() + n);
-    return x;
-  }
-  function shiftKey(k, n) { return fmt(addDays(parse(k), n)); }
-  function dayDiff(a, b) { return Math.round((parse(a) - parse(b)) / 86400000); }
-  function todayKey() { return fmt(new Date()); }
-  function weekStartKey(k) {
-    var d = parse(k);
-    var dow = (d.getDay() + 6) % 7;
-    return fmt(addDays(d, -dow));
-  }
-
-  /* ---------------- state ---------------- */
-  function blank() {
-    return {
-      v: 1, lang: null, reminder: 'morning', onboarded: false,
-      profile: { name: null, uid: null, source: null },
-      answers: {}, restDays: [], reviews: [], best: 0,
-      boardOptIn: true, repair: null
-    };
-  }
-  var state = load();
-
-  function load() {
-    var s = blank();
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (raw) {
-        var saved = JSON.parse(raw);
-        Object.keys(s).forEach(function (k) {
-          if (saved[k] !== undefined && saved[k] !== null) s[k] = saved[k];
-        });
-        s.profile = saved.profile || s.profile;
-      }
-    } catch (e) { /* private mode: run in memory */ }
-    return s;
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  /* ---------------- i18n ---------------- */
-  function t(key) {
-    var L = I18N[state.lang] || I18N.en;
-    return (L && L[key]) || I18N.en[key] || key;
-  }
-  function langObj() { return I18N[state.lang] || I18N.en; }
-
-  function detectLang() {
-    var nav = (navigator.language || 'en').toLowerCase();
-    var map = { hi: 'hi', id: 'id', in: 'id', ms: 'ms', vi: 'vi', ko: 'ko', fil: 'fil', tl: 'fil', pt: 'pt', sw: 'sw', ha: 'ha', en: 'en' };
-    var base = nav.split('-')[0];
-    return map[base] || 'en';
-  }
-
-  /* ---------------- derived ---------------- */
-  function isRest(k) { return state.restDays.indexOf(k) > -1; }
-  function answered(k) { return !!state.answers[k]; }
-  function byId(id) { for (var i = 0; i < Q.length; i++) if (Q[i].id === id) return Q[i]; return null; }
-
-  function restAvailable(today) {
-    today = today || todayKey();
-    if (!state.restDays.length) return true;
-    var last = state.restDays.slice().sort().pop();
-    return dayDiff(today, last) > 7;
-  }
-
-  function streakInfo() {
-    var today = todayKey();
-    var cursor = (answered(today) || isRest(today)) ? today : shiftKey(today, -1);
-    var count = 0, guard = 0;
-    while (guard++ < 3650) {
-      if (answered(cursor) || isRest(cursor)) {
-        count++;
-        cursor = shiftKey(cursor, -1);
-      } else break;
-    }
-    return { current: count, todayAnswered: answered(today) };
-  }
-
-  function understoodList() {
-    var seen = {};
-    Object.keys(state.answers).forEach(function (k) {
-      var a = state.answers[k];
-      if (a.correct && !seen[a.qid]) seen[a.qid] = true;
-    });
-    return Object.keys(seen);
-  }
-  function correctCount() {
-    return Object.keys(state.answers).filter(function (k) { return state.answers[k].correct; }).length;
-  }
-
-  function weekInfo() {
-    var today = todayKey();
-    var start = weekStartKey(today);
-    var days = [];
-    var points = 0;
-    for (var i = 0; i < 7; i++) {
-      var k = shiftKey(start, i);
-      var a = state.answers[k];
-      var done = !!a;
-      if (done && a.correct) points++;
-      days.push({ key: k, done: done, rest: isRest(k), today: k === today });
-    }
-    return { start: start, days: days, points: points };
-  }
-
-  function dueReviews(today) {
-    today = today || todayKey();
-    return state.reviews.filter(function (r) { return r.due <= today; })
-      .sort(function (a, b) { return a.due < b.due ? -1 : 1; });
-  }
-
-  function cardFor(k) {
-    k = k || todayKey();
-    if (state.answers[k]) {
-      var a = state.answers[k];
-      return { q: byId(a.qid), review: false, answeredEntry: a };
-    }
-    var due = dueReviews(k);
-    if (due.length) return { q: byId(due[0].qid), review: true, reviewEntry: due[0] };
-    var answeredIds = Object.keys(state.answers).map(function (x) { return state.answers[x].qid; });
-    var dayIdx = Math.floor(parse(k).getTime() / 86400000);
-    var primary = Q[dayIdx % Q.length];
-    if (answeredIds.indexOf(primary.id) === -1) return { q: primary, review: false };
-    for (var i = 0; i < Q.length; i++) {
-      var cand = Q[(dayIdx + i) % Q.length];
-      if (answeredIds.indexOf(cand.id) === -1) return { q: cand, review: false };
-    }
-    return { q: primary, review: false };
-  }
-
-  /* ---------------- streak housekeeping ---------------- */
-  function housekeeping() {
-    var today = todayKey();
-    var y = shiftKey(today, -1);
-    var db = shiftKey(today, -2);
-    var hadStreak = answered(db) || isRest(db);
-
-    if (!answered(y) && !isRest(y) && hadStreak && restAvailable(today) && !answered(today)) {
-      state.restDays.push(y);
-      save();
-    }
-
-    if (!answered(y) && !isRest(y) && hadStreak && !restAvailable(today)) {
-      if (!state.repair || state.repair.date !== y) {
-        var card = cardFor(y);
-        state.repair = {
-          date: y,
-          qid: card.q ? card.q.id : null,
-          streak: streakInfo().current,
-          expires: Date.now() + 24 * 3600 * 1000
-        };
-        save();
-      }
-    }
-    if (state.repair && (Date.now() > state.repair.expires || answered(state.repair.date))) {
-      state.repair = null;
-      save();
-    }
-  }
-
-  function activeRepair() {
-    return state.repair && Date.now() <= state.repair.expires ? state.repair : null;
-  }
-
-  /* ---------------- reviews ---------------- */
-  function upsertReview(qid, correct) {
-    var r = null;
-    for (var i = 0; i < state.reviews.length; i++) if (state.reviews[i].qid === qid) r = state.reviews[i];
-    if (correct) {
-      if (!r) return;
-      r.stage = (r.stage || 0) + 1;
-      if (r.stage >= WEEK_GAPS.length) {
-        state.reviews = state.reviews.filter(function (x) { return x.qid !== qid; });
-      } else {
-        r.due = fmt(addDays(new Date(), WEEK_GAPS[r.stage]));
-      }
-    } else {
-      if (r) { r.stage = 0; r.due = fmt(addDays(new Date(), 1)); }
-      else state.reviews.push({ qid: qid, stage: 0, due: fmt(addDays(new Date(), 1)) });
-    }
-  }
-
-  function recordAnswer(q, correct, dateKey) {
-    if (!state.answers[dateKey]) {
-      state.answers[dateKey] = { qid: q.id, correct: correct };
-    } else {
-      state.answers[dateKey].correct = correct;
-    }
-    upsertReview(q.id, correct);
-    var s = streakInfo();
-    if (s.current > state.best) state.best = s.current;
-    if (state.repair && dateKey === state.repair.date) state.repair = null;
-    save();
-  }
-
-  /* ---------------- Pi ---------------- */
-  var piReady = false;
-  function initPi() {
-    if (!window.Pi) return;
-    try {
-      window.Pi.init({ version: '2.0', sandbox: false });
-      piReady = true;
-    } catch (e) { piReady = false; }
-  }
-  function onIncompletePaymentFound() { /* no payments in v1 */ }
-
-  function inPiBrowser() {
-    var ua = navigator.userAgent || '';
-    return /PiBrowser/i.test(ua);
-  }
-
-  function piSignIn() {
-    if (!piReady || !window.Pi || !window.Pi.authenticate) {
-      toast(t('login.note'));
-      return;
-    }
-    window.Pi.authenticate(['username'], onIncompletePaymentFound)
-      .then(function (auth) {
-        var u = (auth && auth.user) || {};
-        state.profile = { name: u.username || null, uid: u.uid || null, source: 'pi' };
-        save();
-        route = 'profile';
-        render();
-      })
-      .catch(function () {
-        toast(t('login.later'));
-      });
-  }
-
-  function localSignIn() {
-    state.profile = { name: null, uid: null, source: 'local' };
-    save();
-    route = 'today';
-    render();
-  }
-
-  /* ---------------- ui helpers ---------------- */
-  var route = 'today';
-  var ui = { picked: null, screenKey: 0, onbStep: 0, back: false };
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function initials(name) {
-    if (!name) return 'N';
-    var parts = String(name).replace(/[_\-.]+/g, ' ').trim().split(/\s+/);
-    var s = parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2);
-    return s.toUpperCase();
-  }
-  var toastTimer = null;
-  function toast(msg) {
-    var el = document.getElementById('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
-  }
-
-  var ICON = {
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>',
-    today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>',
-    board: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',
-    you: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.2 19.4c1.3-3.2 3.8-4.8 6.8-4.8s5.5 1.6 6.8 4.8"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 12.6l4.6 4.6L19.5 6.8"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>',
-    mark: '<svg class="brand-mark" viewBox="0 0 24 24" fill="none"><g transform="rotate(-62 12 12)"><circle cx="12" cy="12" r="8.3" stroke="#123d2b" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="45.6 6.5"/></g><circle cx="12" cy="12" r="2.05" fill="#123d2b"/></svg>'
+  const model = window.LemmaProgress, locale = window.LEMMA_LOCALES;
+  const app = document.querySelector('#app');
+  const days = [1,3,7], routes = ['today','review','profile'];
+  const icon={
+    mark:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="43 8" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+    language:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>',
+    today:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+    review:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2 5.3M4 7v5h5M12 8v4l3 2"/></svg>',
+    profile:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>',
+    audio:'<svg viewBox="0 0 24 24"><path d="m4 9 4 0 5-4v14l-5-4H4zM17 9c2 2 2 4 0 6m2-8c3 3 3 7 0 10"/></svg>',
+    stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/></svg>',
+    save:'<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg>',
+    share:'<svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4m2 5h2v8H4v-8h2"/></svg>'
   };
-
-  function ring(size, value, max) {
-    max = max || 7;
-    var r = size / 2 - 3;
-    var c = 2 * Math.PI * r;
-    var pct = Math.min(1, value / max);
-    var cls = size < 40 ? 'ring small' : 'ring';
-    return '<div class="' + cls + '"><svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#e3dac7" stroke-width="2.6"/>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#123d2b" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + (c * (1 - pct)) + '"/>' +
-      '</svg><span class="val">' + value + '</span></div>';
+  let cards=[], byId=new Map(), state, route='today', previous='today', current=null, result=null, selected=null, audioToken=0, reading=false, pendingPi=false;
+  let statusTimer, storageOkay=true;
+  const esc=value=>String(value??'').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+  const t=(key,vars={})=>esc((locale[state?.lang]?.[key] || locale.en[key] || key).replace(/\{(\w+)\}/g,(_,k)=>vars[k]??''));
+  const n=value=>new Intl.NumberFormat(state?.lang || 'en').format(value);
+  const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const today=()=>dateKey(new Date());
+  const asDate=k=>new Date(`${k}T12:00:00`);
+  const shift=(k,n)=>{const d=asDate(k);d.setDate(d.getDate()+n);return dateKey(d);};
+  const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
+  const week=k=>shift(k,-((asDate(k).getDay()+6)%7));
+  const dateLabel=(k,options)=>new Intl.DateTimeFormat(state.lang,options).format(asDate(k));
+  const save=()=>storageOkay=model.persist(state);
+  const status=(key)=>{const box=document.querySelector('#toast');if(!box)return;clearTimeout(statusTimer);box.innerHTML=t(key);box.classList.add('show');statusTimer=setTimeout(()=>box.classList.remove('show'),3600);};
+  const svg=key=>icon[key]||'';
+  const due=(k=today())=>Object.entries(state.reviews).filter(([id,r])=>byId.has(id)&&r.due<=k).sort(([a,x],[b,y])=>x.due.localeCompare(y.due)||a.localeCompare(b));
+  const listIds=(mode)=>mode==='review'?due().map(([id])=>id):mode==='saved'?state.saved.filter(id=>byId.has(id)):[];
+  function cardFor(k=today()) {
+    if (state.assigned[k] && byId.has(state.assigned[k])) return byId.get(state.assigned[k]);
+    const pos=Math.max(0,diff(k,state.start));
+    const q=cards[pos%cards.length];
+    if (k===today()) {state.assigned[k]=q.id;save();}
+    return q;
   }
-
-  function statRow(streak, und, size) {
-    size = size || 36;
-    return '<div class="meta-row">' + ring(size, Math.min(7, streak)) +
-      '<div class="meta-stats">' +
-      '<div class="ms"><b>' + streak + '</b><span>' + t('profile.streak') + '</span></div>' +
-      '<div class="ms"><b>' + und + ' <i>/ ' + Q.length + '</i></b><span>' + t('today.understood') + '</span></div>' +
-      '</div></div>';
+  function streak(k=today()) {
+    let at=state.daily[k]||state.rests.includes(k)?k:shift(k,-1), count=0;
+    while (count<36525 && (state.daily[at]||state.rests.includes(at))) { count++;at=shift(at,-1); }
+    return count;
   }
-
-  /* ---------------- views ---------------- */
-  function topbar() {
-    var lang = state.lang ? state.lang.toUpperCase() : 'EN';
-    return '<div class="topbar">' +
-      '<div class="brand">' + ICON.mark + '<span class="brand-name">Nia</span></div>' +
-      '<div class="topbar-spacer"></div>' +
-      '<button class="pill" data-action="lang-sheet">' + ICON.globe + '<span>' + lang + '</span></button>' +
-      '</div>';
+  function restDay(k=today()) {
+    const y=shift(k,-1), before=shift(k,-2);
+    if (!state.daily[y] && !state.rests.includes(y) && (state.daily[before]||state.rests.includes(before)) && !state.rests.some(r=>week(r)===week(y))) { state.rests.push(y); save(); }
   }
-
-  function nav() {
-    return '<nav class="nav"><div class="nav-inner">' +
-      '<button data-action="go" data-route="today" aria-current="' + (route === 'today' || route === 'reveal' || route === 'repair') + '">' + ICON.today + '<span>' + t('nav.today') + '</span></button>' +
-      '<button data-action="go" data-route="board" aria-current="' + (route === 'board') + '">' + ICON.board + '<span>' + t('nav.board') + '</span></button>' +
-      '<button data-action="go" data-route="profile" aria-current="' + (route === 'profile' || route === 'login') + '">' + ICON.you + '<span>' + t('nav.you') + '</span></button>' +
-      '</div></nav>';
+  function updateReview(id, right, mode, k) {
+    const r=state.reviews[id];
+    if (!right) {state.reviews[id]={stage:0,anchor:k,due:shift(k,days[0])};return;}
+    if (!r || r.due>k || !['review','today'].includes(mode)) return;
+    const stage=r.stage+1;
+    if(stage>=days.length){delete state.reviews[id];return;}
+    const anchor=r.anchor||shift(r.due,-days[r.stage]);
+    state.reviews[id]={stage,anchor,due:[shift(anchor,days[stage]),shift(k,1)].sort().pop()};
   }
-
-  function optionButton(q, i, mode, picked, answerIdx) {
-    var stateAttr = '';
-    if (mode === 'reveal') {
-      if (i === answerIdx) stateAttr = 'correct';
-      else if (i === picked) stateAttr = 'wrong';
-      else stateAttr = 'muted';
-    } else if (picked === i) stateAttr = 'picked';
-    var disabled = mode === 'reveal' ? ' disabled' : '';
-    return '<button class="option" data-action="pick" data-i="' + i + '" data-state="' + stateAttr + '"' + disabled + '>' +
-      '<span class="key">' + 'ABCD'[i] + '</span><span>' + esc(q.options[i]) + '</span></button>';
+  function reveal(right=null) {
+    if (result || !current) return;
+    const q=current.q, mode=current.mode, k=today();
+    result={right, prior:state.reviews[q.id] ? {...state.reviews[q.id]} : null, canRate:true};
+    if (mode==='today' && current.day===k && !state.daily[k]) {
+      restDay(k);state.daily[k]={id:q.id,correct:right===true,display:right};updateReview(q.id,right===true,mode,k);
+      state.best=Math.max(state.best,streak(k));
+    } else if (mode==='review' && due().some(([id])=>id===q.id)) updateReview(q.id,right===true,mode,k);
+    if (right===true && ['today','review'].includes(mode) && !state.understood.includes(q.id)) state.understood.push(q.id);
+    save();render('answer');
+    if(!storageOkay)status('storage');
   }
-
-  function viewToday() {
-    var k = todayKey();
-    var card = cardFor(k);
-    if (!card.q) return '<div class="screen"><p class="hint">No questions loaded.</p></div>';
-    var q = card.q;
-    var s = streakInfo();
-    var und = understoodList().length;
-
-    if (card.answeredEntry) {
-      var a = card.answeredEntry;
-      return '<div class="screen">' +
-        '<div class="eyebrow"><span class="dot"></span><span>' + t('today.today') + '</span></div>' +
-        '<h1 class="question">' + esc(q.question) + '</h1>' +
-        '<p class="hint" style="text-align:left;margin:-8px 0 18px">' + (a.correct ? t('reveal.right') : t('reveal.near')) + '</p>' +
-        '<button class="btn ghost" data-action="reread">' + t('reveal.idea') + '</button>' +
-        '<div style="margin-top:22px">' + statRow(s.current, und) + '</div>' +
-        '<p class="foot-line" style="margin-top:auto;padding-top:24px">' + t('misc.free') + '</p>' +
-        '</div>';
-    }
-
-    var repair = activeRepair();
-    var repairBlock = repair ?
-      '<div class="note" style="border-style:solid;border-color:var(--line)">' +
-      '<b>' + t('streak.repair') + '</b><br>' + t('streak.repairBody') + '<br>' +
-      '<button class="btn quiet" style="justify-content:flex-start;padding-left:0;margin-top:6px;color:var(--green)" data-action="go" data-route="repair">' + t('streak.repairCta') + ' ' + ICON.arrow + '</button>' +
-      '</div>' : '';
-
-    return '<div class="screen">' +
-      statRow(s.current, und) +
-      '<div class="eyebrow"><span class="dot"></span><span class="topic">' + t('topics.' + q.topic) + '</span>' +
-      (card.review ? '<span class="dot"></span><span>' + t('today.review') + '</span>' : '') + '</div>' +
-      '<h1 class="question">' + esc(q.question) + '</h1>' +
-      '<div class="options">' + q.options.map(function (o, i) { return optionButton(q, i, 'pick', ui.picked); }).join('') + '</div>' +
-      '<button class="btn" data-action="answer"' + (ui.picked === null ? ' disabled' : '') + '>' + t('today.answer') + '</button>' +
-      '<p class="hint">' + (ui.picked === null ? t('today.pick') : '') + '</p>' +
-      repairBlock +
-      '<p class="foot-line" style="margin-top:auto;padding-top:20px">' + t('misc.free') + '</p>' +
-      '</div>';
+  function openCard(q,mode,day=null,keepAudio=false) {
+    if(!q)return;
+    if(!keepAudio)stopAudio(false);
+    current={q,mode,day}; selected=null;result=null;
+    if(mode==='today' && state.daily[day]?.id===q.id)result={right:state.daily[day].display??(state.daily[day].correct?true:null)};
+    route=mode==='today'?'today':'card'; render();
+    if(!keepAudio)window.scrollTo(0,0);
   }
-
-  function viewRepair() {
-    var r = activeRepair();
-    if (!r) return viewToday();
-    var q = byId(r.qid) || cardFor(r.date).q;
-    if (!q) return viewToday();
-    return '<div class="screen">' +
-      '<div class="eyebrow"><span class="dot"></span><span class="topic">' + t('streak.repair') + '</span></div>' +
-      '<h1 class="question">' + esc(q.question) + '</h1>' +
-      '<div class="options">' + q.options.map(function (o, i) { return optionButton(q, i, 'pick', ui.picked); }).join('') + '</div>' +
-      '<button class="btn" data-action="answer-repair"' + (ui.picked === null ? ' disabled' : '') + '>' + t('today.answer') + '</button>' +
-      '<p class="hint">' + (ui.picked === null ? t('today.pick') : t('streak.repairBody')) + '</p>' +
-      '</div>';
+  function move(newRoute){stopAudio(false);route=newRoute;current=null;result=null;selected=null;if(newRoute==='today')openCard(cardFor(),'today',today());else{render('page-title');window.scrollTo(0,0);}}
+  function nextTarget(){
+    if(!current)return null;
+    const mode=current.mode==='today'?'review':current.mode;
+    const ids=listIds(mode),i=ids.indexOf(current.q.id);
+    const next=i===-1?ids[0]:ids[i+1];
+    return next?{q:byId.get(next),mode}:null;
   }
-
-  function viewReveal() {
-    var k = ui.revealKey || todayKey();
-    var card = cardFor(k);
-    var q = card.q;
-    if (!q) return viewToday();
-    var a = state.answers[k] || { correct: false };
-    var right = !!a.correct;
-    var s = streakInfo();
-    var und = understoodList().length;
-    return '<div class="screen">' +
-      '<div class="verdict ' + (right ? 'right' : 'near') + '">' + (right ? ICON.check : '') + (right ? t('reveal.right') : t('reveal.near')) + '</div>' +
-      '<div class="idea"><p class="label">' + t('reveal.idea') + '</p><p>' + esc(q.explanation) + '</p></div>' +
-      '<div class="quote-block"><p class="label">' + t('reveal.words') + '</p>' +
-      '<blockquote>&ldquo;' + esc(q.quote) + '&rdquo;</blockquote>' +
-      '<div class="src">' + esc(q.source) + '</div></div>' +
-      '<div class="why"><p class="label" style="color:#2c5c47">' + t('reveal.why') + '</p><p>' + esc(q.why) + '</p></div>' +
-      '<button class="btn" data-action="go" data-route="board">' + t('reveal.board') + '</button>' +
-      '<div style="margin-top:18px">' + statRow(s.current, und) + '</div>' +
-      '<p class="foot-line" style="margin-top:auto;padding-top:20px">' + t('misc.free') + '</p>' +
-      '</div>';
+  function stopAudio(refresh=true){audioToken++;reading=false;if('speechSynthesis'in window)speechSynthesis.cancel();if(refresh)syncListen();}
+  function englishVoice(){
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance)return null;
+    try{const voices=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));return voices.find(v=>v.localService)||voices[0]||null;}catch(_){return null;}
   }
-
-  function viewBoard() {
-    var w = weekInfo();
-    var s = streakInfo();
-    var days = langObj().days || I18N.en.days;
-    var name = state.profile.name || (state.profile.source === 'pi' ? 'Pi' : t('board.you'));
-    var bars = w.days.map(function (d) {
-      var cls = d.done ? 'on' : (d.rest ? 'rest' : '');
-      if (d.today) cls += ' today';
-      return '<i class="' + cls + '"></i>';
-    }).join('');
-    var labels = w.days.map(function (d, i) { return '<span>' + esc(days[i]) + '</span>'; }).join('');
-
-    var row = state.boardOptIn ?
-      '<div class="you-row"><div class="rank">&mdash;</div><div class="nm">' + esc(name) + '<span>' + t('profile.unranked') + '</span></div><div class="sc">' + w.points + '</div></div>'
-      : '';
-
-    return '<div class="screen">' +
-      '<div class="eyebrow"><span class="dot"></span><span>' + t('board.title') + '</span><span class="dot"></span><span>' + t('board.group') + '</span></div>' +
-      '<div class="board-card">' +
-      '<div class="board-head"><div class="pts">' + w.points + '<small>' + t('board.points') + '</small></div>' +
-      '<div class="board-side">' + t('profile.streak') + ' ' + s.current + '</div></div>' +
-      '<div class="week-bars">' + bars + '</div><div class="week-days">' + labels + '</div>' +
-      '<div class="board-foot">' + t('board.resets') + '</div>' +
-      '</div>' + row +
-      (state.boardOptIn ? '<p class="note">' + t('board.empty') + '</p>' : '<p class="note">' + t('board.optout') + '</p>') +
-      '<div class="rows" style="margin-top:18px">' +
-      '<div class="row"><span class="rk">' + t('board.how') + '</span></div>' +
-      '<div class="how"><p>' + t('board.how1') + '</p><p>' + t('board.how2') + '</p><p>' + t('board.how3') + '</p></div>' +
-      '</div>' +
-      '<button class="row" data-action="toggle-board"><span class="rk">' + t('board.show') + '</span>' +
-      '<span class="switch" data-on="' + (state.boardOptIn ? '1' : '0') + '"><i></i><em>' + (state.boardOptIn ? t('board.on') : t('board.off')) + '</em></span></button>' +
-      '</div>';
+  function syncListen(){
+    const b=app.querySelector('[data-act="listen"]');if(!b)return;
+    b.innerHTML=(reading?svg('stop'):svg('audio'))+`<span>${t(reading?'stop':'listen')}</span>`;
+    b.setAttribute('aria-pressed',String(reading));
+    const enabled=reading||!!englishVoice();b.disabled=!enabled;
+    app.querySelector('#voice-note').hidden=enabled;
   }
-
-  function viewProfile() {
-    var s = streakInfo();
-    var und = understoodList().length;
-    var w = weekInfo();
-    var signedPi = state.profile.source === 'pi';
-    var signed = !!state.profile.source;
-    var name = state.profile.name || (signed ? t('profile.preview') : t('board.you'));
-    var langBtns = LANGS.map(function (l) {
-      return '<button data-action="set-lang" data-lang="' + l.code + '" aria-pressed="' + (state.lang === l.code) + '">' + l.short + '</button>';
-    }).join('');
-    var remBtns = ['morning', 'afternoon', 'evening'].map(function (r) {
-      return '<button data-action="set-reminder" data-reminder="' + r + '" aria-pressed="' + (state.reminder === r) + '">' + t('onb.' + r) + '</button>';
-    }).join('');
-
-    return '<div class="screen">' +
-      '<div class="profile-head"><div class="avatar">' + esc(initials(state.profile.name)) + '</div>' +
-      '<div class="who"><b>' + esc(name) + '</b><span>' + (signedPi ? 'Pi' : t('profile.device')) + '</span></div></div>' +
-      '<div class="grid2">' +
-      '<div class="tile"><div class="k">' + t('profile.streak') + '</div><div class="v">' + s.current + '</div></div>' +
-      '<div class="tile"><div class="k">' + t('profile.best') + '</div><div class="v">' + state.best + '</div></div>' +
-      '<div class="tile"><div class="k">' + t('profile.understood') + '</div><div class="v">' + und + '<small> / ' + Q.length + '</small></div></div>' +
-      '<div class="tile"><div class="k">' + t('profile.correct') + '</div><div class="v">' + correctCount() + '</div></div>' +
-      '</div>' +
-      '<div class="rows">' +
-      '<div class="row"><span class="rk">' + t('profile.due') + '</span><span class="rv mono">' + dueReviews().length + '</span></div>' +
-      '<div class="row"><span class="rk">' + t('profile.rank') + '</span><span class="rv">' + t('profile.unranked') + '</span></div>' +
-      '<div class="row"><span class="rk">' + t('profile.reminder') + '</span></div>' +
-      '<div style="padding:0 2px 14px"><div class="seg">' + remBtns + '</div></div>' +
-      '<div class="row"><span class="rk">' + t('profile.language') + '</span><span class="rv">' + (state.lang || 'en').toUpperCase() + '</span></div>' +
-      '<div style="padding:0 2px 14px"><div class="seg">' + langBtns + '</div></div>' +
-      '</div>' +
-      (signedPi
-        ? '<button class="btn ghost" style="margin-top:18px" data-action="sign-out">' + t('profile.signout') + '</button>'
-        : '<button class="btn" style="margin-top:18px" data-action="go" data-route="login">' + t('profile.signin') + '</button>') +
-      '<p class="foot-line" style="margin-top:auto;padding-top:24px">' + t('misc.free') + '</p>' +
-      '</div>';
-  }
-
-  function viewLogin() {
-    var canPi = !!window.Pi && inPiBrowser();
-    return '<div class="screen"><div class="sheet-wrap">' +
-      '<h2 class="sheet-title">' + t('login.title') + '</h2>' +
-      '<p class="sheet-sub">' + t('login.body') + '</p>' +
-      '<button class="btn" data-action="pi-signin"' + (canPi ? '' : ' disabled') + '>' + t('profile.signin') + '</button>' +
-      '<p class="hint">' + t('login.note') + '</p>' +
-      '<button class="btn quiet" style="margin-top:18px" data-action="local-signin">' + t('login.later') + '</button>' +
-      '<p class="pi-badge">' + (canPi ? 'Pi Browser detected' : t('login.outside')) + '</p>' +
-      '</div></div>';
-  }
-
-  function viewOnboarding() {
-    var step = ui.onbStep;
-    var langBtns = LANGS.map(function (l) {
-      return '<button data-action="onb-lang" data-lang="' + l.code + '" aria-pressed="' + (state.lang === l.code) + '">' + l.name + '<em>' + l.short + '</em></button>';
-    }).join('');
-    var head = '<div class="steps"><i class="' + (step >= 0 ? 'on' : '') + '"></i><i class="' + (step >= 1 ? 'on' : '') + '"></i><i></i></div>';
-
-    if (step === 0) {
-      return '<div class="screen"><div class="sheet-wrap">' +
-        '<div class="brand" style="margin-bottom:18px">' + ICON.mark + '<span class="brand-name">Nia</span></div>' + head +
-        '<h2 class="sheet-title">' + t('onb.lang.title') + '</h2>' +
-        '<p class="sheet-sub">' + t('onb.lang.sub') + '</p>' +
-        '<div class="lang-grid">' + langBtns + '</div>' +
-        '<button class="btn" data-action="onb-next">' + t('onb.continue') + '</button>' +
-        '</div></div>';
-    }
-    var choices = ['morning', 'afternoon', 'evening'].map(function (r) {
-      var times = { morning: '07:00', afternoon: '13:00', evening: '20:00' };
-      return '<button class="choice" data-action="onb-time" data-reminder="' + r + '" aria-pressed="' + (state.reminder === r) + '">' +
-        '<span class="t">' + t('onb.' + r) + '<span>' + times[r] + '</span></span></button>';
-    }).join('');
-    return '<div class="screen"><div class="sheet-wrap">' + head +
-      '<h2 class="sheet-title">' + t('onb.time.title') + '</h2>' +
-      '<p class="sheet-sub">' + t('onb.time.sub') + '</p>' +
-      '<div class="choice-col">' + choices + '</div>' +
-      '<p class="sheet-sub" style="margin:0 0 16px">' + t('onb.one.body') + '</p>' +
-      '<button class="btn" data-action="onb-finish">' + t('onb.start') + '</button>' +
-      '</div></div>';
-  }
-
-  function viewLangSheet() {
-    var langBtns = LANGS.map(function (l) {
-      return '<button data-action="set-lang" data-lang="' + l.code + '" aria-pressed="' + (state.lang === l.code) + '">' + l.name + '<em>' + l.short + '</em></button>';
-    }).join('');
-    return '<div class="screen"><div class="sheet-wrap">' +
-      '<h2 class="sheet-title">' + t('onb.lang.title') + '</h2>' +
-      '<p class="sheet-sub">' + t('onb.lang.sub') + '</p>' +
-      '<div class="lang-grid">' + langBtns + '</div>' +
-      '<button class="btn quiet" data-action="go" data-route="today">' + t('nav.today') + '</button>' +
-      '</div></div>';
-  }
-
-  /* ---------------- render ---------------- */
-  function render() {
-    var app = document.getElementById('app');
-    if (!app) return;
-    document.documentElement.lang = state.lang || 'en';
-    var body = '';
-    var withChrome = true;
-
-    if (!state.onboarded) { body = viewOnboarding(); withChrome = false; }
-    else if (route === 'reveal') body = viewReveal();
-    else if (route === 'board') body = viewBoard();
-    else if (route === 'profile') body = viewProfile();
-    else if (route === 'login') body = viewLogin();
-    else if (route === 'lang') body = viewLangSheet();
-    else if (route === 'repair') body = viewRepair();
-    else body = viewToday();
-
-    app.className = 'app';
-    app.innerHTML = (withChrome ? topbar() : '') + body + (withChrome ? nav() : '');
-    window.scrollTo(0, 0);
-  }
-
-  /* ---------------- actions ---------------- */
-  function go(r) {
-    ui.picked = null;
-    if (r !== 'reveal') ui.revealKey = null;
-    route = r;
-    render();
-  }
-
-  function submit(kind) {
-    if (ui.picked === null) return;
-    var k = kind === 'repair' ? (activeRepair() ? activeRepair().date : shiftKey(todayKey(), -1)) : todayKey();
-    var card = cardFor(k);
-    var q = card.q;
-    if (!q) return;
-    var correct = ui.picked === q.answer;
-    recordAnswer(q, correct, k);
-    ui.revealKey = k;
-    route = 'reveal';
-    ui.picked = null;
-    render();
-  }
-
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-action]');
-    if (!el) return;
-    var action = el.getAttribute('data-action');
-
-    if (action === 'go') { go(el.getAttribute('data-route')); return; }
-
-    if (action === 'pick') {
-      var i = Number(el.getAttribute('data-i'));
-      ui.picked = i;
-      var opts = el.parentNode.querySelectorAll('.option');
-      for (var n = 0; n < opts.length; n++) {
-        opts[n].setAttribute('data-state', Number(opts[n].getAttribute('data-i')) === i ? 'picked' : '');
+  window.speechSynthesis?.addEventListener?.('voiceschanged',syncListen);
+  function speakCard(token) {
+    if(token!==audioToken || !current)return;
+    const q=current.q;
+    const segments=[['headline',q.headline],['idea',q.body],['why',q.why],['words',q.quote],['question',q.question.prompt]].filter(([,v])=>v);
+    let i=0;const synth=window.speechSynthesis;
+    const speak=()=>{
+      if(token!==audioToken)return;
+      if(i===segments.length){
+        const next=nextTarget();
+        if(next){openCard(next.q,next.mode,null,true);window.scrollTo(0,0);speakCard(token);}
+        else{reading=false;syncListen();status('audioDone');}
+        return;
       }
-      var btn = document.querySelector('[data-action="answer"], [data-action="answer-repair"]');
-      if (btn) btn.disabled = false;
-      var hint = document.querySelector('.hint');
-      if (hint) hint.textContent = '';
-      return;
+      const [section,text]=segments[i++], utterance=new SpeechSynthesisUtterance(text);
+      utterance.lang='en';utterance.rate=0.93;
+      const voice=englishVoice();if(!voice){stopAudio();status('audioError');return;}
+      utterance.voice=voice;utterance.lang=voice.lang;
+      const sectionEl=app.querySelector(`[data-audio="${section}"]`);
+      utterance.onstart=()=>{if(token===audioToken){app.querySelector('.reading')?.classList.remove('reading');sectionEl?.classList.add('reading');}};
+      utterance.onend=()=>{sectionEl?.classList.remove('reading');speak();};
+      utterance.onerror=()=>{if(token!==audioToken)return;sectionEl?.classList.remove('reading');stopAudio();status('audioError');};
+      synth.speak(utterance);
+    };speak();
+  }
+  const btn=(key,act,extra='',className='btn ghost')=>`<button class="${className}" data-act="${act}" ${extra}>${t(key)}</button>`;
+  const label=(key)=>`<span class="label">${t(key)}</span>`;
+  const title=key=>`<h1 id="page-title" tabindex="-1">${t(key)}</h1>`;
+  const cite=c=>[c.author,c.work,c.translator?(locale[state.lang]?.translator||locale.en.translator)+' '+c.translator+(c.year?` (${c.year})`:''):c.year,c.locator].filter(Boolean).join(' · ');
+  const entry=(id,action,sub)=>{const q=byId.get(id);return `<button class="entry" data-act="${action}" data-id="${esc(id)}"><span lang="en" dir="ltr">${esc(q.headline)}</span>${sub?`<small>${sub}</small>`:''}<span class="entry-arrow" aria-hidden="true">›</span></button>`;};
+  function header(){return `<header class="topbar"><button class="brand" data-act="go" data-route="today">${svg('mark')}<span class="brand-name">Lemma</span></button><button class="pill" data-act="languages" aria-label="${t('language')}">${svg('language')}<span>${esc(state.lang.toUpperCase())}</span></button></header>`;}
+  function nav(){return `<nav class="nav" aria-label="${t('navigation')}"><div class="nav-inner">${routes.map(r=>`<button data-act="go" data-route="${r}" ${route===r||(route==='card'&&current.mode===r)?'aria-current="page"':''}>${svg(r)}<span>${t(r)}${r==='review'&&due().length?` (${n(due().length)})`:''}</span></button>`).join('')}</div></nav>`;}
+  function footer(){const count=streak(),key=count===1&&state.lang==='en'?'streakOne':'streakCount';return `<div class="card-foot"><span>${t(key,{n:n(count)})}</span><button data-act="go" data-route="review">${t('dueCount',{n:n(due().length)})}</button></div>`;}
+  function quoteBox(q){return `<figure class="quote-block" data-audio="words"><figcaption>${label(q.quote?'words':'source')}</figcaption>${q.quote?`<blockquote lang="en" dir="ltr">${esc(q.quote)}</blockquote>`:`<p class="paraphrase">${t('paraphrase')}</p>`}<cite class="src">${esc(cite(q.citation))}</cite></figure>`;}
+  function renderCard() {
+    const {q,mode,day}=current,text=q.question,saved=state.saved.includes(q.id),next=nextTarget();
+    const tag=mode==='today'?t('today'):t(mode);
+    return `<div class="eyebrow"><span>${tag}</span><span class="dot"></span><span>${mode==='today'?esc(dateLabel(day,{month:'short',day:'numeric'})):t('cardNumber',{n:n(cards.indexOf(q)+1)})}</span></div>
+      ${state.lang!=='en'?`<p class="fallback">${t('fallback')}</p>`:''}
+      <article class="daily-card" data-card="${esc(q.id)}">
+      <h1 id="page-title" tabindex="-1" data-audio="headline" lang="en" dir="ltr">${esc(q.headline)}</h1>
+      <p class="premise" data-audio="idea" lang="en" dir="ltr">${esc(q.body)}</p>
+      <div class="why" data-audio="why">${label('why')}<p lang="en" dir="ltr">${esc(q.why)}</p></div>
+      ${quoteBox(q)}
+      ${q.alternate?`<details class="edition"><summary>${t('alternate')}</summary><blockquote lang="en" dir="ltr">${esc(q.alternate.quote)}</blockquote><cite>${esc(cite(q.alternate.citation))}</cite></details>`:''}
+      <div class="tools"><button class="pill" data-act="listen" aria-pressed="false" aria-describedby="voice-note">${svg('audio')}<span>${t('listen')}</span></button><button class="pill" data-act="save" aria-pressed="${saved}">${svg('save')}<span>${t(saved?'savedOn':'save')}</span></button></div><p class="voice-note" id="voice-note" aria-live="polite" hidden>${t('audioError')}</p>
+      <section class="recall" data-audio="question"><h2>${t('question')}</h2><p lang="en" dir="ltr">${esc(text.prompt)}</p>
+      ${!result&&text.options?`<div class="options">${text.options.map((s,i)=>`<button class="option" data-act="choose" data-i="${i}" aria-pressed="${selected===i}" data-state="${selected===i?'picked':''}" lang="en" dir="ltr"><span class="key">${'ABCD'[i]}</span><span>${esc(s)}</span></button>`).join('')}</div>`:''}
+      ${result?`<div class="answer" id="answer" tabindex="-1"><span class="label">${t(result.right===null?'answer':result.right?'right':'notQuite')}</span><p lang="en" dir="ltr">${esc(text.answer)}</p>${text.explanation&&text.explanation!==q.body?`<p lang="en" dir="ltr">${esc(text.explanation)}</p>`:''}</div>`:
+        `<div class="actions">${text.options?btn('check','check',selected===null?'disabled':'','btn'):''}${btn('reveal','reveal','',text.options?'btn ghost':'btn')}</div>`}
+      ${result&&!text.options&&result.right===null&&result.canRate&&['today','review'].includes(mode)?`<div class="actions assess">${btn('knew','knew')}${btn('again','again')}</div>`:''}
+      </section></article>
+      ${next?`<div class="actions next">${btn('next','next')}</div>`:''}${footer()}`;
+  }
+  function renderReview(){const items=due();return `${title('review')}<p class="sub">${t('reviewHelp')}</p>${items.length?items.map(([id,r])=>entry(id,'openReview',esc(dateLabel(r.due,{month:'short',day:'numeric'})))).join(''):`<p class="note">${t('noReview')}</p>`}`;}
+  function weekly(){const k=today(),span=Math.min(7,Math.max(1,diff(k,state.start)+1));return Array.from({length:span},(_,i)=>{const date=shift(k,-span+i+1);return {date,q:cardFor(date)};});}
+  function renderProfile(){const identity=model.identity();return `${title('profile')}<p class="sub">${t('device')}</p><div class="stats"><div class="tile"><span>${t('streak')}</span><strong>${n(streak())}</strong></div><div class="tile"><span>${t('best')}</span><strong>${n(state.best)}</strong></div><div class="tile"><span>${t('understood')}</span><strong>${n(state.understood.length)} <small>/ ${n(cards.length)}</small></strong></div><div class="tile"><span>${t('review')}</span><strong>${n(due().length)}</strong></div></div>
+    ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('language','languages')}${btn('about','go','data-route="about"')}</div>
+    ${model.insidePi()?`<section class="pi"><p>${t(identity.provider==='pi-preview'?'piConnected':'piHelp',{name:identity.name||''})}</p>${btn(identity.provider==='pi-preview'?'piDisconnect':'piConnect',identity.provider==='pi-preview'?'disconnect':'connect',pendingPi?'disabled':'')}</section>`:''}`;}
+  function render(){const focus=arguments[0];if(!state)return;document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+    let page='';switch(route){
+      case 'today':case 'card':page=renderCard();break;
+      case 'profile':page=renderProfile();break;
+      case 'review':page=renderReview();break;
+      case 'saved':page=`${title('saved')}<p class="sub">${t('device')}</p>${listIds('saved').length?listIds('saved').map(id=>entry(id,'openSaved')).join(''):`<p class="note">${t('nothingSaved')}</p>`}`;break;
+      case 'week':page=`${title('week')}<p class="sub">${t('weekHelp')}</p><div class="actions">${btn('print','print')}</div><ol class="weekly">${weekly().map(({q,date})=>`<li><small>${esc(dateLabel(date,{month:'short',day:'numeric'}))}</small><h2 lang="en" dir="ltr">${esc(q.headline)}</h2><p lang="en" dir="ltr">${esc(q.body)}</p><cite>${esc(cite(q.citation))}</cite></li>`).join('')}</ol>`;break;
+      case 'about':page=`${title('about')}<p class="sub">${t('tagline')}</p><p>${t('aboutText')}</p><p>${t('device')}</p>${btn('share','share')}`;break;
+      case 'languages':page=`${title('language')}<p class="sub">${t('fallback')}</p><div class="lang-grid">${Object.entries(locale).map(([code,L])=>`<button data-act="setLang" data-lang="${esc(code)}" lang="${esc(code)}" ${code===state.lang?'aria-pressed="true"':'aria-pressed="false"'}>${esc(L.name)}<em>${esc(code)}</em></button>`).join('')}</div>${btn('back','back')}`;break;
     }
-
-    if (action === 'answer') { submit('today'); return; }
-    if (action === 'answer-repair') { submit('repair'); return; }
-
-    if (action === 'reread') {
-      ui.revealKey = todayKey();
-      route = 'reveal';
-      render();
-      return;
-    }
-
-    if (action === 'lang-sheet') { go('lang'); return; }
-
-    if (action === 'onb-lang' || action === 'set-lang') {
-      state.lang = el.getAttribute('data-lang');
-      save();
-      if (action === 'onb-lang') { ui.onbStep = 1; render(); return; }
-      if (route === 'lang') { route = 'today'; }
-      render();
-      return;
-    }
-
-    if (action === 'onb-time' || action === 'set-reminder') {
-      state.reminder = el.getAttribute('data-reminder');
-      save();
-      render();
-      return;
-    }
-
-    if (action === 'onb-next') { ui.onbStep = 1; render(); return; }
-
-    if (action === 'onb-finish') {
-      state.onboarded = true;
-      save();
-      route = 'today';
-      render();
-      return;
-    }
-
-    if (action === 'pi-signin') { piSignIn(); return; }
-
-    if (action === 'local-signin') { localSignIn(); return; }
-
-    if (action === 'sign-out') {
-      state.profile = { name: null, uid: null, source: null };
-      save();
-      render();
-      return;
-    }
-
-    if (action === 'toggle-board') {
-      state.boardOptIn = !state.boardOptIn;
-      save();
-      render();
-      return;
+    app.innerHTML=header()+`<main class="screen" id="main">${page}</main>`+nav();syncListen();
+    if(focus)document.getElementById(focus)?.focus({preventScroll:false});
+  }
+  app.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-act]');if(!b||!state)return;
+    const act=b.dataset.act;
+    switch(act){
+      case 'go':move(b.dataset.route);break;
+      case 'openReview':case 'openSaved':openCard(byId.get(b.dataset.id),act==='openReview'?'review':'saved');break;
+      case 'next':{const next=nextTarget();if(next)openCard(next.q,next.mode);break;}
+      case 'choose':selected=+b.dataset.i;app.querySelectorAll('[data-act="choose"]').forEach((option,i)=>{option.dataset.state=i===selected?'picked':'';option.setAttribute('aria-pressed',String(i===selected));});app.querySelector('[data-act="check"]').disabled=false;break;
+      case 'check':if(selected!==null)reveal(selected===current.q.question.correct);break;
+      case 'reveal':reveal();break;
+      case 'knew':{
+        const {q,mode,day}=current;result.right=true;
+        if(mode==='today'&&state.daily[day]){state.daily[day].correct=true;state.daily[day].display=true;}
+        if(mode==='today' && state.reviews[q.id]?.anchor===today() && state.reviews[q.id]?.stage===0)delete state.reviews[q.id];
+        if(mode==='review'&&result.prior){state.reviews[q.id]=result.prior;updateReview(q.id,true,mode,today());}
+        if(!state.understood.includes(q.id))state.understood.push(q.id);save();render('answer');break;}
+      case 'again':result.right=false;render('answer');break;
+      case 'save':{const id=current.q.id,i=state.saved.indexOf(id);if(i<0)state.saved.unshift(id);else state.saved.splice(i,1);save();b.setAttribute('aria-pressed',String(i<0));b.querySelector('span').innerHTML=t(i<0?'savedOn':'save');status(storageOkay?(i<0?'savedOn':'removed'):'storage');break;}
+      case 'listen':if(reading){stopAudio();app.querySelector('.reading')?.classList.remove('reading');}else if(!englishVoice()){status('audioError');}else{reading=true;syncListen();speakCard(++audioToken);}break;
+      case 'languages':if(route!=='languages'){previous=route;stopAudio(false);route='languages';render('page-title');window.scrollTo(0,0);}break;
+      case 'setLang':if(locale[b.dataset.lang]){state.lang=b.dataset.lang;save();route=previous;render();window.scrollTo(0,0);}break;
+      case 'back':route=previous;render();break;
+      case 'print':window.print();break;
+      case 'share':try{const share={title:'Lemma',text:`Lemma · ${locale[state.lang].tagline}`,url:new URL('./',location.href).href};if(navigator.share)await navigator.share(share);else{await navigator.clipboard.writeText(`${share.text}\n${share.url}`);status('copied');}}catch(err){if(err.name!=='AbortError')status('shareError');}break;
+      case 'connect':if(!pendingPi){pendingPi=true;b.disabled=true;try{await model.connectPi();}catch(_){status('piError');}finally{pendingPi=false;render();}}break;
+      case 'disconnect':model.disconnect();render();break;
     }
   });
-
-  /* ---------------- boot ---------------- */
-  function boot() {
-    if (!state.lang) state.lang = detectLang();
-    if (!I18N[state.lang]) state.lang = 'en';
-    if (state.onboarded) housekeeping();
-    initPi();
-    render();
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    }
-  }
-
-  // test hook
-  window.__nia = {
-    state: function () { return state; },
-    route: function () { return route; },
-    go: go,
-    t: t
-  };
-
-  window.__piReady = function () { initPi(); render(); };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  let activeDay=today();
+  function checkDay(){const k=today();if(state&&k!==activeDay){activeDay=k;restDay();if(route==='today')move('today');}}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});setInterval(checkDay,30_000);
+  fetch('./cards.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Cannot load cards');return r.json();}).then(data=>{
+    if(data.schema!==1||!data.cards?.length)throw Error('Cannot load cards');
+    cards=data.cards;byId=new Map(cards.map(card=>[card.id,card]));
+    const aliases=Object.fromEntries(cards.flatMap(c=>[c.id,...(c.legacy_ids||[])].map(id=>[id,c.id])));
+    state=model.load(aliases);if(!Object.hasOwn(locale,state.lang))state.lang='en';
+    if(!state.start)state.start=today();restDay();move('today');
+    if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }).catch(()=>{app.innerHTML='<main class="screen"><h1>Lemma</h1><p>The cards could not load. Reopen Lemma to try again.</p></main>';});
 })();
