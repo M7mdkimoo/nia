@@ -16,7 +16,7 @@
     share:'<svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4m2 5h2v8H4v-8h2"/></svg>'
   };
   let cards=[], byId=new Map(), state, route='today', previous='today', current=null, result=null, selected=null, audioToken=0, reading=false, pendingPi=false;
-  let statusTimer, storageOkay=true;
+  let statusTimer, storageOkay=true, audioFailed=false;
   const esc=value=>String(value??'').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const t=(key,vars={})=>esc((locale[uiLanguage()]?.[key] || locale.en[key] || key).replace(/\{(\w+)\}/g,(_,k)=>vars[k]??''));
   const n=value=>new Intl.NumberFormat(state?.lang || 'en').format(value);
@@ -92,39 +92,51 @@
     return next?{q:byId.get(next),mode}:null;
   }
   function stopAudio(refresh=true){audioToken++;reading=false;if('speechSynthesis'in window)speechSynthesis.cancel();if(refresh)syncListen();}
-  function englishVoice(){
-    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance)return null;
-    try{const voices=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));return voices.find(v=>v.localService)||voices[0]||null;}catch(_){return null;}
+  function pickVoice(){
+    if(!('speechSynthesis' in window))return null;
+    let voices=[];try{voices=speechSynthesis.getVoices()||[]}catch(_){return null}
+    const english=voices.filter(v=>/^en([-_]|$)/i.test(v.lang||''));
+    return english.find(v=>v.localService)||english[0]||null;
   }
   function syncListen(){
     const b=app.querySelector('[data-act="listen"]');if(!b)return;
     b.innerHTML=(reading?svg('stop'):svg('audio'))+`<span>${t(reading?'stop':'listen')}</span>`;
     b.setAttribute('aria-pressed',String(reading));
-    const enabled=reading||!!englishVoice();b.disabled=!enabled;
-    app.querySelector('#voice-note').hidden=enabled;
+    b.disabled=false;
+    const note=app.querySelector('#voice-note');
+    if(note){note.hidden=!audioFailed;if(audioFailed)note.innerHTML=t('audioError');}
   }
-  window.speechSynthesis?.addEventListener?.('voiceschanged',syncListen);
+  // iOS Safari only lets speech start from inside the tap, and its voice list can arrive later,
+  // so the first utterance is spoken synchronously and a missing voice is reported in plain words.
   function speakCard(token) {
     if(token!==audioToken || !current)return;
+    const synth=window.speechSynthesis;
+    if(!synth || !window.SpeechSynthesisUtterance){audioFailed=true;reading=false;syncListen();return;}
     const q=current.q;
     const segments=[['headline',q.headline],['idea',q.body],['why',q.why],['words',q.quote],['question',q.question.prompt]].filter(([,v])=>v);
-    let i=0;const synth=window.speechSynthesis;
+    let i=0, started=false;
+    const watchdog=setTimeout(()=>{
+      if(token!==audioToken||started)return;
+      let busy=false;try{busy=synth.speaking||synth.pending}catch(_){}
+      if(!busy){audioFailed=true;stopAudio();}
+    },3000);
     const speak=()=>{
       if(token!==audioToken)return;
       if(i===segments.length){
+        clearTimeout(watchdog);
         const next=nextTarget();
         if(next){openCard(next.q,next.mode,null,true);window.scrollTo(0,0);speakCard(token);}
         else{reading=false;syncListen();status('audioDone');}
         return;
       }
       const [section,text]=segments[i++], utterance=new SpeechSynthesisUtterance(text);
-      utterance.lang='en';utterance.rate=0.93;
-      const voice=englishVoice();if(!voice){stopAudio();return;}
-      utterance.voice=voice;utterance.lang=voice.lang;
+      utterance.rate=0.93;
+      const voice=pickVoice();
+      if(voice){utterance.voice=voice;utterance.lang=voice.lang;}else{utterance.lang='en-US';}
       const sectionEl=app.querySelector(`[data-audio="${section}"]`);
-      utterance.onstart=()=>{if(token===audioToken){app.querySelector('.reading')?.classList.remove('reading');sectionEl?.classList.add('reading');}};
+      utterance.onstart=()=>{if(token!==audioToken)return;started=true;clearTimeout(watchdog);audioFailed=false;app.querySelector('.reading')?.classList.remove('reading');sectionEl?.classList.add('reading');};
       utterance.onend=()=>{sectionEl?.classList.remove('reading');speak();};
-      utterance.onerror=()=>{if(token!==audioToken)return;sectionEl?.classList.remove('reading');stopAudio();status('audioPlayback');};
+      utterance.onerror=event=>{if(token!==audioToken)return;sectionEl?.classList.remove('reading');if(/interrupt|cancel/i.test(event?.error||''))return;audioFailed=true;clearTimeout(watchdog);stopAudio();};
       synth.speak(utterance);
     };speak();
   }
@@ -198,7 +210,7 @@
         if(!state.understood.includes(q.id))state.understood.push(q.id);save();render('answer');break;}
       case 'again':result.right=false;if(current.mode==='today'&&state.daily[current.day]){state.daily[current.day].display=false;state.daily[current.day].pendingRecall=false;save();}render('answer');break;
       case 'save':{const id=current.q.id,i=state.saved.indexOf(id);if(i<0)state.saved.unshift(id);else state.saved.splice(i,1);save();b.setAttribute('aria-pressed',String(i<0));b.querySelector('span').innerHTML=t(i<0?'savedOn':'save');status(storageOkay?(i<0?'savedOn':'removed'):'storage');break;}
-      case 'listen':if(reading){stopAudio();app.querySelector('.reading')?.classList.remove('reading');}else if(!englishVoice()){status('audioError');}else{reading=true;syncListen();speakCard(++audioToken);}break;
+      case 'listen':if(reading){stopAudio();app.querySelector('.reading')?.classList.remove('reading');}else{audioFailed=false;reading=true;syncListen();speakCard(++audioToken);}break;
       case 'languages':if(route!=='languages'){previous=route;stopAudio(false);route='languages';render('page-title');window.scrollTo(0,0);}break;
       case 'setLang':if(locale[b.dataset.lang]){state.lang=b.dataset.lang;save();route=previous;render();window.scrollTo(0,0);}break;
       case 'back':route=previous;render();break;
@@ -218,6 +230,10 @@
     const aliases=Object.fromEntries(cards.flatMap(c=>[c.id,...(c.legacy_ids||[])].map(id=>[id,c.id])));
     state=model.load(aliases);if(!Object.hasOwn(locale,state.lang))state.lang='en';
     if(!state.start)state.start=today();restDay();move('today');
-    if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    if('serviceWorker'in navigator){
+      const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;reloaded=true;if(!reading)location.reload();});
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    }
   }).catch(()=>{const lang=uiLanguage();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';app.innerHTML=`<main class="screen"><h1>Lemma</h1><p>${t('loadError')}</p><button id="reload" class="btn">${t('reload')}</button></main>`;app.querySelector('#reload').addEventListener('click',()=>location.reload());});
 })();
