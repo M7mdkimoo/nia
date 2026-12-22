@@ -93,8 +93,10 @@
     return next?{q:byId.get(next),mode}:null;
   }
   function stopAudio(refresh=true){audioToken++;reading=false;if('speechSynthesis'in window)speechSynthesis.cancel();if(refresh)syncListen();}
-  // Male voices worth having, best first: Apple, then Google, then Windows.
+  // Male voices worth having, best first: Apple, then Google (Android and Chrome), then Windows.
   const MALE_VOICES=['daniel','arthur','alex','aaron','fred','gordon','oliver','rishi','google uk english male','google us english','microsoft guy','microsoft david'];
+  // Named voices that are known to be female, so the fallback never settles on one while anything else exists.
+  const FEMALE_VOICES=['samantha','susan','karen','moira','tessa','fiona','victoria','serena','allison','ava','zira','kate','stephanie','emma','google uk english female','google us english female','google australian english female'];
   function allVoices(){if(!('speechSynthesis'in window))return [];try{return Array.from(speechSynthesis.getVoices()||[])}catch(_){return []}}
   const voiceId=v=>v?String(v.voiceURI||v.name||''):'';
   function pickVoice(){
@@ -106,7 +108,13 @@
       if(hit)return hit;
     }
     const english=voices.filter(v=>/^en([-_]|$)/i.test(String(v.lang||'').replace('_','-')));
-    return english.find(v=>v.localService&&/^en-GB/i.test(v.lang))||english.find(v=>v.localService)||english[0]||null;
+    // Any voice that names itself male (Samsung, Pico and other engines do this), then anything not known to be female.
+    const anyMale=english.find(v=>/male/i.test(v.name||'')&&!/female/i.test(v.name||''));
+    if(anyMale)return anyMale;
+    const notFemale=english.filter(v=>!FEMALE_VOICES.some(f=>nameOf(v).includes(f)));
+    return notFemale.find(v=>/^en-GB/i.test(String(v.lang||'').replace('_','-')))
+      ||notFemale.find(v=>v.localService)||notFemale[0]
+      ||english.find(v=>v.localService)||english[0]||null;
   }
   const themeMode=()=>['light','dark'].includes(state?.theme)?state.theme:'auto';
   function applyTheme(){
@@ -194,7 +202,7 @@
   function weekly(){const k=today(),span=Math.min(7,Math.max(1,diff(k,state.start)+1));return Array.from({length:span},(_,i)=>{const date=shift(k,-span+i+1);return {date,q:cardFor(date)};});}
   const appearance=()=>`<section class="setting"><span class="label">${t('appearance')}</span><div class="seg" role="group" aria-label="${t('appearance')}">${['auto','light','dark'].map(v=>`<button data-act="setTheme" data-theme="${v}" aria-pressed="${themeMode()===v}">${t(v)}</button>`).join('')}</div></section>`;
   function renderProfile(){const identity=model.identity();return `${title('profile')}${appearance()}<p class="sub">${t('device')}</p><div class="stats"><div class="tile"><span>${t('streak')}</span><strong>${n(streak())}</strong></div><div class="tile"><span>${t('best')}</span><strong>${n(state.best)}</strong></div><div class="tile"><span>${t('understood')}</span><strong>${n(state.understood.length)} <small>/ ${n(cards.length)}</small></strong></div><div class="tile"><span>${t('review')}</span><strong>${n(due().length)}</strong></div></div>
-    ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('language','languages')}${allVoices().length?btn('voice','voices'):''}${btn('about','go','data-route="about"')}</div>
+    ${state.rests.includes(shift(today(),-1))?`<p class="note">${t('rest')}</p>`:''}<div class="profileLinks">${btn('saved','go','data-route="saved"')}${model.entitlements().archive?btn('week','go','data-route="week"'):''}${btn('voice','voices')}${btn('about','go','data-route="about"')}</div>
     ${model.insidePi()?`<section class="pi"><p>${t(identity.provider==='pi-preview'?'piConnected':'piHelp',{name:identity.name||''})}</p>${btn(identity.provider==='pi-preview'?'piDisconnect':'piConnect',identity.provider==='pi-preview'?'disconnect':'connect',pendingPi?'disabled':'')}</section>`:''}`;}
   function render(){const focus=arguments[0];if(!state)return;document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
     let page='';switch(route){
@@ -204,7 +212,8 @@
       case 'saved':page=`${title('saved')}<p class="sub">${t('device')}</p>${listIds('saved').length?listIds('saved').map(id=>entry(id,'openSaved')).join(''):`<p class="note">${t('nothingSaved')}</p>`}`;break;
       case 'week':page=`${title('week')}<p class="sub">${t('weekHelp')}</p><div class="actions">${btn('print','print')}</div><ol class="weekly">${weekly().map(({q,date})=>`<li><small>${esc(dateLabel(date,{month:'short',day:'numeric'}))}</small><h2 lang="en" dir="ltr">${esc(q.headline)}</h2><p lang="en" dir="ltr">${esc(q.body)}</p><cite>${esc(cite(q.citation))}</cite></li>`).join('')}</ol>`;break;
       case 'about':page=`${title('about')}<p class="sub">${t('tagline')}</p><p>${t('aboutText')}</p><p>${t('device')}</p>${btn('share','share')}`;break;
-      case 'voices':page=`${title('voice')}<p class="sub">${t('voiceHelp')}</p><div class="voice-list">${[`<button class="entry" data-act="setVoice" data-voice="" aria-pressed="${!state.voice}"><span>${t('voiceAuto')}</span><span class="entry-arrow" aria-hidden="true">›</span></button>`,...allVoices().map(v=>`<button class="entry" data-act="setVoice" data-voice="${esc(voiceId(v))}" aria-pressed="${state.voice===voiceId(v)}"><span lang="en" dir="ltr">${esc(v.name)}</span><small>${esc(v.lang)}</small><span class="entry-arrow" aria-hidden="true">›</span></button>`)].join('')}</div>${btn('back','back')}`;break;
+      case 'voices':{const voices=allVoices();
+        page=`${title('voice')}<p class="sub">${t('voiceHelp')}</p>${voices.length?`<div class="voice-list">${[`<button class="entry" data-act="setVoice" data-voice="" aria-pressed="${!state.voice}"><span>${t('voiceAuto')}</span><span class="entry-arrow" aria-hidden="true">›</span></button>`,...voices.map(v=>`<button class="entry" data-act="setVoice" data-voice="${esc(voiceId(v))}" aria-pressed="${state.voice===voiceId(v)}"><span lang="en" dir="ltr">${esc(v.name)}</span><small>${esc(v.lang)}</small><span class="entry-arrow" aria-hidden="true">›</span></button>`)].join('')}</div>`:`<p class="note">${t('voiceEmpty')}</p><div class="actions">${btn('voiceRetry','checkVoices')}</div>`}${btn('back','back')}`;}break;
       case 'languages':page=`${title('language')}<p class="sub">${t('fallback')}</p><div class="lang-grid">${Object.entries(locale).map(([code,L])=>`<button data-act="setLang" data-lang="${esc(code)}" lang="${esc(code)}" ${code===state.lang?'aria-pressed="true"':'aria-pressed="false"'}>${esc(L.name)}<em>${esc(code)}</em></button>`).join('')}</div>${btn('back','back')}`;break;
     }
     app.innerHTML=header()+`<main class="screen" id="main">${page}</main>`+nav();syncListen();
@@ -234,6 +243,11 @@
       case 'setTheme':state.theme=b.dataset.theme;save();applyTheme();app.querySelectorAll('[data-act="setTheme"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.theme===state.theme)));break;
       case 'voices':if(route!=='voices'){previous=route;stopAudio(false);route='voices';render('page-title');window.scrollTo(0,0);}break;
       case 'setVoice':state.voice=b.dataset.voice||null;save();render();break;
+      case 'checkVoices':{let found=allVoices();
+        if(!found.length&&'speechSynthesis'in window&&window.SpeechSynthesisUtterance){try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(_){}}
+        render();
+        if(!allVoices().length)status('voiceEmpty');
+        break;}
       case 'setLang':if(locale[b.dataset.lang]){state.lang=b.dataset.lang;save();route=previous;render();window.scrollTo(0,0);}break;
       case 'back':route=previous;render();break;
       case 'print':window.print();break;
