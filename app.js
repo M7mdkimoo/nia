@@ -413,8 +413,8 @@
       '<div class="src">' + esc(q.source) + '</div></div>' +
       '<div class="why"><p class="label" style="color:#2c5c47">' + t('reveal.why') + '</p><p>' + esc(q.why) + '</p></div>' +
       '<button class="btn" data-action="go" data-route="board">' + t('reveal.board') + '</button>' +
-      '<div class="statline" style="margin-top:18px">' + ring(44, s.current > 7 ? 7 : s.current) +
-      '<div class="txt"><b>' + s.current + '</b> ' + t('today.streak') + '<br>' + und + ' / ' + Q.length + ' ' + t('today.understood') + '</div></div>' +
+      '<div style="margin-top:18px">' + statRow(s.current, und) + '</div>' +
+      '<p class="foot-line" style="margin-top:auto;padding-top:20px">' + t('misc.free') + '</p>' +
       '</div>';
   }
 
