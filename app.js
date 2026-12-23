@@ -230,12 +230,9 @@
     app.innerHTML=header()+`<main class="screen" id="main">${page}</main>`+nav();syncListen();
     if(focus){
       const target=document.getElementById(focus);
-      if(focus==='answer'){
-        // keep the question in view: focus without scrolling, then bring the recall block to the top
-        target?.focus({preventScroll:true});
-        const recall=document.querySelector('.recall');
-        if(recall){const top=recall.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,top)});}
-      } else target?.focus({preventScroll:false});
+      // the revealed answer never moves the card: focus it for screen readers without scrolling
+      if(focus==='answer')target?.focus({preventScroll:true});
+      else target?.focus({preventScroll:false});
     }
   }
   app.addEventListener('click',async e=>{
