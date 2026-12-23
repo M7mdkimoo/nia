@@ -1,6 +1,6 @@
 /* Install the vocabulary and reader together. Serve a fresh release online, with an offline fallback. */
-const CACHE='lemma-v9';
-const SHELL=['./','./index.html','./app.css?v=lemma9','./i18n.js?v=lemma9','./progress.js?v=lemma9','./app.js?v=lemma9','./cards.json','./manifest.webmanifest','./nia-192.png','./nia-512.png','./nia-touch.png','./nia-favicon.png'];
+const CACHE='lemma-v10';
+const SHELL=['./','./index.html','./app.css?v=lemma10','./i18n.js?v=lemma10','./progress.js?v=lemma10','./app.js?v=lemma10','./cards.json','./manifest.webmanifest','./nia-192.png','./nia-512.png','./nia-touch.png','./nia-favicon.png'];
 const allowed=new Set(SHELL.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>/^(nia|lemma)-/.test(key)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

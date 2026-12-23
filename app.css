@@ -450,7 +450,7 @@ h1.question {
 /* Lemma reader, built on the original warm-paper UI. */
 :root{--paper:#faf7f0;--paper-hi:#fffdf8;--ink:#1a1714;--green:#1f4d3a;--ink-3:#6f685a;--line:#e6ddcd}
 body{height:auto;min-height:100vh;background-image:none}
-.app{width:min(100%,620px);max-width:620px;min-height:100vh;min-height:100dvh;padding:0 clamp(16px,4.8vw,32px) calc(88px + env(safe-area-inset-bottom));}
+.app{width:min(100%,620px);max-width:620px;min-height:100vh;min-height:100dvh;padding:0 clamp(16px,4.8vw,32px) calc(104px + env(safe-area-inset-bottom));}
 .topbar{justify-content:space-between;min-height:62px;margin-bottom:8px;border-bottom:1px solid var(--line);padding:0;}
 .brand{min-height:44px;color:var(--green);gap:7px;}
 .brand-name{font-size:23px;line-height:1.2;letter-spacing:-.035em}
