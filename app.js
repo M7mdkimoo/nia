@@ -98,6 +98,15 @@
   // Named voices that are known to be female, so the fallback never settles on one while anything else exists.
   const FEMALE_VOICES=['samantha','susan','karen','moira','tessa','fiona','victoria','serena','allison','ava','zira','kate','stephanie','emma','google uk english female','google us english female','google australian english female'];
   function allVoices(){if(!('speechSynthesis'in window))return [];try{return Array.from(speechSynthesis.getVoices()||[])}catch(_){return []}}
+  const voiceEngine=()=>'speechSynthesis'in window&&!!window.SpeechSynthesisUtterance;
+  let voiceCount=-1;
+  // Android Chrome reports an empty list until its engine answers, and only then fires voiceschanged,
+  // so the list is refreshed on mount, on the event, on a first tap, and while a check is running.
+  function syncVoices(){
+    const n=allVoices().length,changed=n!==voiceCount;voiceCount=n;
+    if(changed&&(route==='voices'||route==='profile'))render();
+    return n;
+  }
   const voiceId=v=>v?String(v.voiceURI||v.name||''):'';
   function pickVoice(){
     const voices=allVoices();if(!voices.length)return null;
@@ -212,12 +221,22 @@
       case 'saved':page=`${title('saved')}<p class="sub">${t('device')}</p>${listIds('saved').length?listIds('saved').map(id=>entry(id,'openSaved')).join(''):`<p class="note">${t('nothingSaved')}</p>`}`;break;
       case 'week':page=`${title('week')}<p class="sub">${t('weekHelp')}</p><div class="actions">${btn('print','print')}</div><ol class="weekly">${weekly().map(({q,date})=>`<li><small>${esc(dateLabel(date,{month:'short',day:'numeric'}))}</small><h2 lang="en" dir="ltr">${esc(q.headline)}</h2><p lang="en" dir="ltr">${esc(q.body)}</p><cite>${esc(cite(q.citation))}</cite></li>`).join('')}</ol>`;break;
       case 'about':page=`${title('about')}<p class="sub">${t('tagline')}</p><p>${t('aboutText')}</p><p>${t('device')}</p>${btn('share','share')}`;break;
-      case 'voices':{const voices=allVoices();
-        page=`${title('voice')}<p class="sub">${t('voiceHelp')}</p>${voices.length?`<div class="voice-list">${[`<button class="entry" data-act="setVoice" data-voice="" aria-pressed="${!state.voice}"><span>${t('voiceAuto')}</span><span class="entry-arrow" aria-hidden="true">›</span></button>`,...voices.map(v=>`<button class="entry" data-act="setVoice" data-voice="${esc(voiceId(v))}" aria-pressed="${state.voice===voiceId(v)}"><span lang="en" dir="ltr">${esc(v.name)}</span><small>${esc(v.lang)}</small><span class="entry-arrow" aria-hidden="true">›</span></button>`)].join('')}</div>`:`<p class="note">${t('voiceEmpty')}</p><div class="actions">${btn('voiceRetry','checkVoices')}</div>`}${btn('back','back')}`;}break;
+      case 'voices':{const voices=allVoices(),engine=voiceEngine();
+        const list=voices.length?`<div class="voice-list">${[`<button class="entry" data-act="setVoice" data-voice="" aria-pressed="${!state.voice}"><span>${t('voiceAuto')}</span><span class="entry-arrow" aria-hidden="true">›</span></button>`,...voices.map(v=>`<button class="entry" data-act="setVoice" data-voice="${esc(voiceId(v))}" aria-pressed="${state.voice===voiceId(v)}"><span lang="en" dir="ltr">${esc(v.name)}</span><small>${esc(v.lang)}</small><span class="entry-arrow" aria-hidden="true">›</span></button>`)].join('')}</div>`
+          :`<p class="note">${t(engine?'voiceEmpty':'voiceNoEngine')}</p>${engine?`<div class="actions">${btn('voiceRetry','checkVoices')}</div>`:''}`;
+        page=`${title('voice')}<p class="sub">${t('voiceHelp')}</p>${list}${btn('back','back')}`;}break;
       case 'languages':page=`${title('language')}<p class="sub">${t('fallback')}</p><div class="lang-grid">${Object.entries(locale).map(([code,L])=>`<button data-act="setLang" data-lang="${esc(code)}" lang="${esc(code)}" ${code===state.lang?'aria-pressed="true"':'aria-pressed="false"'}>${esc(L.name)}<em>${esc(code)}</em></button>`).join('')}</div>${btn('back','back')}`;break;
     }
     app.innerHTML=header()+`<main class="screen" id="main">${page}</main>`+nav();syncListen();
-    if(focus)document.getElementById(focus)?.focus({preventScroll:false});
+    if(focus){
+      const target=document.getElementById(focus);
+      if(focus==='answer'){
+        // keep the question in view: focus without scrolling, then bring the recall block to the top
+        target?.focus({preventScroll:true});
+        const recall=document.querySelector('.recall');
+        if(recall){const top=recall.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,top)});}
+      } else target?.focus({preventScroll:false});
+    }
   }
   app.addEventListener('click',async e=>{
     const b=e.target.closest('button[data-act]');if(!b||!state)return;
@@ -243,10 +262,10 @@
       case 'setTheme':state.theme=b.dataset.theme;save();applyTheme();app.querySelectorAll('[data-act="setTheme"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.theme===state.theme)));break;
       case 'voices':if(route!=='voices'){previous=route;stopAudio(false);route='voices';render('page-title');window.scrollTo(0,0);}break;
       case 'setVoice':state.voice=b.dataset.voice||null;save();render();break;
-      case 'checkVoices':{let found=allVoices();
-        if(!found.length&&'speechSynthesis'in window&&window.SpeechSynthesisUtterance){try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(_){}}
-        render();
-        if(!allVoices().length)status('voiceEmpty');
+      case 'checkVoices':{if(voiceEngine()){try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(_){}}
+        syncVoices();render();
+        let tries=0;
+        const poll=setInterval(()=>{tries++;const n=syncVoices();if(n||tries>8)clearInterval(poll);},400);
         break;}
       case 'setLang':if(locale[b.dataset.lang]){state.lang=b.dataset.lang;save();route=previous;render();window.scrollTo(0,0);}break;
       case 'back':route=previous;render();break;
@@ -257,7 +276,12 @@
     }
   });
   themeMedia.addEventListener('change',()=>{if(themeMode()==='auto')applyTheme();});
-  if('speechSynthesis'in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{if(route==='voices'||route==='profile')render();});
+  if('speechSynthesis'in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{syncVoices();if(route==='voices')render();});
+  if(voiceEngine()){
+    [400,1500,4000].forEach(ms=>setTimeout(syncVoices,ms));
+    const firstGesture=()=>{syncVoices();};
+    ['pointerdown','touchstart','keydown'].forEach(t=>document.addEventListener(t,firstGesture,{once:true,capture:true}));
+  }
   let activeDay=today();
   function checkDay(){const k=today();if(state&&k!==activeDay){activeDay=k;restDay();if(route==='today')move('today');else if(route!=='card')render();}}
   window.addEventListener('focus',checkDay);

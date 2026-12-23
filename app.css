@@ -484,7 +484,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
 .options{gap:6px;margin:0 0 8px}
 .option{font-size:14px;padding:7px 10px;gap:9px;text-align:start;border-radius:9px;border-color:var(--line);min-height:44px;}
 .option .key{width:23px;height:23px;}
-.answer{background:#e8eee3;border:1px solid #d7e0d2;border-radius:9px;padding:10px 12px;margin:9px 0;scroll-margin:12px}
+.answer{background:var(--paper-hi);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:14px 0 6px;scroll-margin:16px;position:static;color:var(--ink)}
 .answer p{margin:0 0 6px;line-height:1.45;font-size:15px}
 .answer p:last-child{margin:0}
 .card-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--ink-3);font-size:13px;margin-top:6px;flex-wrap:wrap;}
@@ -532,7 +532,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
   --paper-hi: #fbf6e8;
   --ink: #241f18;
   --ink-2: #5a5142;
-  --ink-3: #7d7462;
+  --ink-3: #665e4f;
   --line: #d5c9ae;
   --line-2: #e0d6bd;
   --green: #9c3f22;
@@ -670,3 +670,9 @@ h1#page-title, .daily-card h1 { font-weight: 700; }
 .voice-list .entry[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
 .voice-list .entry[aria-pressed="true"] .entry-arrow { font-size: 0; }
 .voice-list .entry[aria-pressed="true"] .entry-arrow::after { content: "✓"; font-size: 15px; font-weight: 700; }
+
+/* the revealed answer must read as text on paper in both themes */
+.answer .label { color: var(--green); }
+.answer p { color: var(--ink); font-family: var(--serif); font-size: 16.5px; line-height: 1.55; }
+.answer p + p { margin-top: 8px; }
+.answer strong { color: var(--ink); }
