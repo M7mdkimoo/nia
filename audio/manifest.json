@@ -1,0 +1,299 @@
+{
+ "voices": [
+  {
+   "id": "alan",
+   "name": "Alan",
+   "accent": "English, British",
+   "cards": {
+    "BYS-02": {
+     "bytes": 92924,
+     "seconds": 27.97
+    },
+    "EGO-01": {
+     "bytes": 108535,
+     "seconds": 32.13
+    },
+    "ENCH-03": {
+     "bytes": 111065,
+     "seconds": 34.25
+    },
+    "ASCH-01": {
+     "bytes": 93103,
+     "seconds": 27.69
+    },
+    "ASCH-02": {
+     "bytes": 87216,
+     "seconds": 25.93
+    },
+    "BYS-01": {
+     "bytes": 98847,
+     "seconds": 29.49
+    },
+    "DK-01": {
+     "bytes": 85431,
+     "seconds": 25.33
+    },
+    "ENCH-01": {
+     "bytes": 135359,
+     "seconds": 41.49
+    },
+    "ENCH-02": {
+     "bytes": 102550,
+     "seconds": 31.97
+    },
+    "ENCH-05": {
+     "bytes": 98083,
+     "seconds": 29.97
+    },
+    "ENCH-06": {
+     "bytes": 106450,
+     "seconds": 33.21
+    },
+    "ENCH-07": {
+     "bytes": 108107,
+     "seconds": 33.37
+    },
+    "ENCH-08": {
+     "bytes": 122391,
+     "seconds": 37.57
+    },
+    "ENCH-09": {
+     "bytes": 91767,
+     "seconds": 28.01
+    },
+    "ENCH-10": {
+     "bytes": 122795,
+     "seconds": 37.01
+    },
+    "FLOW-01": {
+     "bytes": 94264,
+     "seconds": 28.49
+    },
+    "HALO-01": {
+     "bytes": 97519,
+     "seconds": 30.01
+    },
+    "HED-01": {
+     "bytes": 102253,
+     "seconds": 30.73
+    },
+    "IKEA-02": {
+     "bytes": 106449,
+     "seconds": 31.61
+    },
+    "LH-01": {
+     "bytes": 101793,
+     "seconds": 30.21
+    },
+    "CD-01": {
+     "bytes": 95821,
+     "seconds": 28.33
+    },
+    "DEF-01": {
+     "bytes": 99245,
+     "seconds": 29.93
+    },
+    "ENCH-04": {
+     "bytes": 96341,
+     "seconds": 29.69
+    },
+    "LH-02": {
+     "bytes": 92881,
+     "seconds": 27.73
+    },
+    "MAR-01": {
+     "bytes": 118238,
+     "seconds": 35.33
+    },
+    "MAR-02": {
+     "bytes": 87267,
+     "seconds": 26.37
+    },
+    "MED-01": {
+     "bytes": 104790,
+     "seconds": 31.73
+    },
+    "MED-02": {
+     "bytes": 143974,
+     "seconds": 44.53
+    },
+    "MED-03": {
+     "bytes": 111874,
+     "seconds": 34.21
+    },
+    "MED-04": {
+     "bytes": 105589,
+     "seconds": 32.77
+    },
+    "MED-05": {
+     "bytes": 153177,
+     "seconds": 46.29
+    },
+    "MED-06": {
+     "bytes": 110278,
+     "seconds": 34.17
+    },
+    "MED-07": {
+     "bytes": 136151,
+     "seconds": 41.29
+    },
+    "MERE-01": {
+     "bytes": 81615,
+     "seconds": 24.45
+    },
+    "MIL-02": {
+     "bytes": 90712,
+     "seconds": 27.09
+    },
+    "PEAK-01": {
+     "bytes": 108592,
+     "seconds": 32.45
+    },
+    "PEAK-02": {
+     "bytes": 97873,
+     "seconds": 29.25
+    },
+    "PLAN-01": {
+     "bytes": 95576,
+     "seconds": 28.61
+    },
+    "POC-01": {
+     "bytes": 80773,
+     "seconds": 24.37
+    },
+    "POC-02": {
+     "bytes": 89149,
+     "seconds": 27.25
+    },
+    "PYG-01": {
+     "bytes": 91729,
+     "seconds": 27.73
+    },
+    "RAT-01": {
+     "bytes": 94930,
+     "seconds": 28.57
+    },
+    "RAT-02": {
+     "bytes": 81358,
+     "seconds": 24.13
+    },
+    "MIL-01": {
+     "bytes": 113248,
+     "seconds": 33.97
+    },
+    "SPE-01": {
+     "bytes": 104039,
+     "seconds": 30.85
+    },
+    "SPE-02": {
+     "bytes": 82625,
+     "seconds": 24.61
+    },
+    "SUNK-01": {
+     "bytes": 98319,
+     "seconds": 29.33
+    },
+    "TEST-01": {
+     "bytes": 90885,
+     "seconds": 27.57
+    },
+    "q06": {
+     "bytes": 115297,
+     "seconds": 34.81
+    },
+    "q07": {
+     "bytes": 132529,
+     "seconds": 41.53
+    },
+    "q10": {
+     "bytes": 122504,
+     "seconds": 37.37
+    },
+    "q12": {
+     "bytes": 111943,
+     "seconds": 33.53
+    },
+    "q13": {
+     "bytes": 128435,
+     "seconds": 39.17
+    },
+    "q14": {
+     "bytes": 108754,
+     "seconds": 33.29
+    },
+    "q15": {
+     "bytes": 127149,
+     "seconds": 38.13
+    },
+    "q16": {
+     "bytes": 129392,
+     "seconds": 39.45
+    },
+    "q17": {
+     "bytes": 94336,
+     "seconds": 29.17
+    },
+    "q18": {
+     "bytes": 103631,
+     "seconds": 31.25
+    },
+    "q19": {
+     "bytes": 129670,
+     "seconds": 38.45
+    },
+    "q20": {
+     "bytes": 137208,
+     "seconds": 41.93
+    },
+    "q21": {
+     "bytes": 107185,
+     "seconds": 32.89
+    },
+    "q22": {
+     "bytes": 119342,
+     "seconds": 36.01
+    },
+    "q23": {
+     "bytes": 110853,
+     "seconds": 34.13
+    },
+    "q24": {
+     "bytes": 135358,
+     "seconds": 41.25
+    },
+    "q26": {
+     "bytes": 115095,
+     "seconds": 35.81
+    },
+    "q27": {
+     "bytes": 159190,
+     "seconds": 50.37
+    },
+    "q28": {
+     "bytes": 96648,
+     "seconds": 29.09
+    },
+    "q29": {
+     "bytes": 124965,
+     "seconds": 37.57
+    },
+    "q30": {
+     "bytes": 117028,
+     "seconds": 35.61
+    },
+    "SPOT-01": {
+     "bytes": 78661,
+     "seconds": 23.61
+    },
+    "q11": {
+     "bytes": 127331,
+     "seconds": 38.57
+    },
+    "q25": {
+     "bytes": 151167,
+     "seconds": 45.49
+    }
+   }
+  }
+ ]
+}

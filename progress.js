@@ -49,6 +49,8 @@
     preferredLanguage() { return read(key)?.lang || read(legacyKey)?.lang || 'en'; },
     persist(state) { try { localStorage.setItem(key,JSON.stringify(state)); return true; } catch (_) { return false; } },
     entitlements: () => ({archive:true, since:null}),
+    shop() { return read('lemma.shop.v1') || {balance:0, equipped:'rule', owned:['rule'], at:0}; },
+    saveShop(data) { try { localStorage.setItem('lemma.shop.v1', JSON.stringify(data)); return true; } catch (_) { return false; } },
     identity: () => ({...identity}),
     insidePi,
     async connectPi() {

@@ -512,7 +512,11 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outlin
 .weekly p{margin:5px 0;}
 .reading{outline:2px solid #829984;outline-offset:2px;}
 .toast{max-width:min(90vw,520px);width:max-content;}
-[dir="rtl"] .entry-arrow{transform:scaleX(-1)}
+/* Right to left: the row arrow is a direction. A mirrored glyph is unreliable across
+   fonts, so the character itself changes and the box stays where it was. */
+[dir="rtl"] .entry-arrow{font-size:0}
+[dir="rtl"] .entry-arrow::after{content:"\2039";font-size:23px}
+[dir="rtl"] .voice-list .entry[aria-pressed="true"] .entry-arrow::after{content:"\2713";font-size:15px;font-weight:700}
 @media (min-width:700px){.topbar{margin-bottom:13px}.app{padding-top:10px}.nav{border:1px solid var(--line);border-radius:13px 13px 0 0;}}
 @media print{.topbar,.nav,.actions,.toast{display:none!important}.app{max-width:none;width:auto;padding:0}body{background:white}.weekly cite{color:#222}.screen h1{font-size:26pt}}
 
@@ -680,3 +684,54 @@ h1#page-title, .daily-card h1 { font-weight: 700; }
 
 /* webviews (Pi Browser among them) can draw under the status bar */
 .topbar { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+
+/* ---- frames: the one thing points buy ------------------------------------ */
+.ident { display:flex; align-items:center; gap:16px; margin:2px 0 20px; }
+.ident-txt { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.ident-name { font-family:var(--serif); font-size:20px; line-height:1.2; }
+.ident-sub { font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); }
+
+.fr { position:relative; width:88px; height:88px; flex:0 0 88px; color:var(--ink); display:grid; place-items:center; }
+.fr svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.fr .mono { font-family:var(--serif); font-size:27px; line-height:1; transform:translateY(-6px); }
+.fr .days { position:absolute; left:0; right:0; bottom:19px; text-align:center; font-size:8px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); }
+.fr .days b { color:var(--ink-2); font-weight:500; font-variant-numeric:tabular-nums; }
+.fr[data-frame="arch"] .days { bottom:25px; font-size:7.5px; letter-spacing:.1em; }
+.fr[data-frame="corners"] .days { bottom:15px; }
+
+.balance { display:flex; align-items:baseline; gap:7px; margin:2px 0 18px; }
+.balance strong { font-family:var(--serif); font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; }
+.balance span { font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); }
+
+.frame-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 10px; margin:0 0 20px; }
+.frame-cell { appearance:none; border:1px solid var(--line); background:var(--paper-hi); border-radius:var(--r); padding:16px 8px 12px; display:flex; flex-direction:column; align-items:center; gap:9px; color:var(--ink); font:inherit; cursor:pointer; box-shadow:var(--shadow); }
+.frame-cell[aria-pressed="true"] { border-color:var(--green-2); box-shadow:0 0 0 1px var(--green-2) inset; }
+.frame-cell .frame-name { font-family:var(--serif); font-size:16px; }
+.frame-cell small { font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.confirm { border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; margin:0 0 18px; background:var(--green-tint); }
+.confirm p { margin:0 0 12px; font-size:14.5px; }
+.confirm .actions { display:flex; gap:10px; }
+@media (max-width:360px) { .frame-grid { grid-template-columns:1fr 1fr; gap:10px 8px; } .fr { width:78px; height:78px; flex-basis:78px; } }
+
+/* the chosen photo, and the section labels in the shop */
+.fr .mark { display:grid; place-items:center; }
+.fr .mark svg { position:static; width:100%; height:100%; }
+.fr .mark.photo { border-radius:50%; overflow:hidden; width:58%; height:58%; }
+.fr .mark.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.mark-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 8px; }
+.mark-cell { appearance:none; border:1px solid var(--line); background:var(--paper-hi); border-radius:var(--r); padding:14px 4px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink); font:inherit; cursor:pointer; box-shadow:var(--shadow); }
+.mark-cell[aria-pressed="true"] { border-color:var(--green-2); box-shadow:0 0 0 1px var(--green-2) inset; }
+.mark-cell .frame-name { font-family:var(--serif); font-size:14px; }
+.mark-cell small { font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); text-align:center; }
+.mark { display:grid; place-items:center; color:var(--ink); }
+.mark.plain svg { width:100%; height:100%; display:block; }
+.mark.plain.letter { font-family:var(--serif); font-size:24px; }
+.mark.plain.photo { border-radius:50%; overflow:hidden; }
+.mark.plain.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.section-label { font-family:var(--sans); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:500; margin:22px 0 10px; }
+.frame-cell .fr.inside .mono { font-size:27px; }
+
+/* a quotation that is a translation says so, under the citation */
+.credit { display:block; margin-top:7px; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.quote-block blockquote[dir="rtl"] { text-align:right; }
